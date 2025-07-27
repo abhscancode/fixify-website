@@ -11,19 +11,22 @@ export function Footer() {
             <span className="text-lg font-bold font-headline">Fixify</span>
           </div>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <Link href="#" className="hover:text-primary">
+            <Link href="#solutions" className="hover:text-primary">
               Solutions
             </Link>
-            <Link href="#" className="hover:text-primary">
+            <Link href="#how-it-works" className="hover:text-primary">
+              How It Works
+            </Link>
+            <Link href="#gallery" className="hover:text-primary">
               Gallery
             </Link>
-            <Link href="#" className="hover:text-primary">
+            <Link href="#testimonials" className="hover:text-primary">
               Testimonials
             </Link>
             <Link href="/assistant" className="hover:text-primary">
               AI Assistant
             </Link>
-            <Link href="#" className="hover:text-primary">
+            <Link href="#contact" className="hover:text-primary">
               Contact
             </Link>
           </nav>

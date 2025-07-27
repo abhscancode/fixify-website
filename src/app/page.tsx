@@ -3,12 +3,14 @@ import { Solutions } from '@/components/sections/Solutions';
 import { Gallery } from '@/components/sections/Gallery';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { Contact } from '@/components/sections/Contact';
+import { HowItWorks } from '@/components/sections/HowItWorks';
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Solutions />
+      <HowItWorks />
       <Gallery />
       <Testimonials />
       <Contact />
