@@ -4,6 +4,7 @@ import { Gallery } from '@/components/sections/Gallery';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { Contact } from '@/components/sections/Contact';
 import { HowItWorks } from '@/components/sections/HowItWorks';
+import { About } from '@/components/sections/About';
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <Hero />
       <Solutions />
       <HowItWorks />
+      <About />
       <Gallery />
       <Testimonials />
       <Contact />

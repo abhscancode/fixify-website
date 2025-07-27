@@ -17,6 +17,9 @@ export function Footer() {
             <Link href="#how-it-works" className="hover:text-primary">
               How It Works
             </Link>
+            <Link href="#about" className="hover:text-primary">
+              About Us
+            </Link>
             <Link href="#gallery" className="hover:text-primary">
               Gallery
             </Link>
