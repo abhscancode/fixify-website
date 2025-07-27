@@ -2,23 +2,46 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import Image from 'next/image';
+import { Phone, Mail } from 'lucide-react';
 
 export function Contact() {
   return (
     <section id="contact" className="bg-secondary py-20 sm:py-28">
       <div className="container mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
+            We are Available
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            We provide services across India. Get in touch with us for appliance care services.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2">
           <div>
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-              Get in Touch
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Have a question or need to schedule a service? Our team is ready to help. Fill out the form, and we'll get back to you shortly.
-            </p>
+            <Image
+              src="https://placehold.co/600x400.png"
+              alt="Map of India showing service locations"
+              width={600}
+              height={400}
+              className="rounded-lg shadow-lg"
+              data-ai-hint="India map"
+            />
             <div className="mt-8 space-y-4 text-muted-foreground">
-              <p><strong>Support:</strong> <a href="mailto:support@fixify.com" className="text-primary hover:underline">support@fixify.com</a></p>
-              <p><strong>Sales:</strong> <a href="mailto:sales@fixify.com" className="text-primary hover:underline">sales@fixify.com</a></p>
-              <p><strong>Address:</strong> 123 Tech Park, Bangalore, India</p>
+              <div className="flex items-center gap-4">
+                <Phone className="h-6 w-6 text-primary" />
+                <div>
+                  <p className="font-semibold">Call Us Now!</p>
+                  <a href="tel:9311051081" className="text-primary hover:underline">9311051081</a>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <Mail className="h-6 w-6 text-primary" />
+                <div>
+                  <p className="font-semibold">Email</p>
+                  <a href="mailto:fixifyservices007@gmail.com" className="text-primary hover:underline">fixifyservices007@gmail.com</a>
+                </div>
+              </div>
             </div>
           </div>
           <form className="space-y-6">
