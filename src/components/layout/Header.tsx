@@ -36,11 +36,6 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
-          <Button variant="ghost">Log In</Button>
-          <Button>Get a Quote</Button>
-        </div>
-
         <div className="md:hidden">
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
@@ -73,10 +68,6 @@ export function Header() {
                     </Link>
                   ))}
                 </nav>
-                <div className="mt-8 flex flex-col gap-4">
-                  <Button variant="ghost">Log In</Button>
-                  <Button>Get a Quote</Button>
-                </div>
               </div>
             </SheetContent>
           </Sheet>

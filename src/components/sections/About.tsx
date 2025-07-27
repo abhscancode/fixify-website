@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { DollarSign, Briefcase, TrendingUp, BarChart, CheckCircle, Award } from 'lucide-react';
+import { DollarSign, Briefcase, TrendingUp, CheckCircle, Zap, Map, BrainCircuit, Users, Target } from 'lucide-react';
 import Image from 'next/image';
 
 const marketOpportunity = [
@@ -34,6 +34,15 @@ const tractionPoints = [
     '1,000+ Daily Tasks: High volume of successful service fulfillments.',
     'Strong NPS Scores: Consistently high customer satisfaction and Net Promoter Scores.',
 ]
+
+const investmentPoints = [
+    { icon: <BrainCircuit className="h-8 w-8 text-primary" />, title: "AI-Powered Efficiency", description: "Superior speed and accuracy in technician assignment." },
+    { icon: <Map className="h-8 w-8 text-primary" />, title: "Unrivaled Rural Reach", description: "Bridging service gaps in underserved regions." },
+    { icon: <Target className="h-8 w-8 text-primary" />, title: "SLA-Driven Performance", description: "Commitment to high service quality and accountability." },
+    { icon: <Zap className="h-8 w-8 text-primary" />, title: "Scalable & Cost-Smart", description: "A flexible model that reduces operational overhead." },
+    { icon: <Users className="h-8 w-8 text-primary" />, title: "Gig Economy Catalyst", description: "Empowering a massive workforce across India." },
+    { icon: <TrendingUp className="h-8 w-8 text-primary" />, title: "Growth & Partnerships", description: "Seeking strategic partnerships and funding to accelerate expansion." },
+];
 
 export function About() {
   return (
@@ -116,6 +125,23 @@ export function About() {
                 />
              </div>
           </div>
+        </div>
+
+        <div>
+            <div className="mx-auto max-w-3xl text-center">
+                <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Why Invest in Fixify?</h2>
+            </div>
+            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {investmentPoints.map((item) => (
+                    <div key={item.title} className="flex items-start gap-4">
+                        <div className="flex-shrink-0 rounded-full bg-secondary p-3">{item.icon}</div>
+                        <div>
+                            <h3 className="font-headline text-lg font-semibold">{item.title}</h3>
+                            <p className="mt-1 text-muted-foreground">{item.description}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
         </div>
 
       </div>
