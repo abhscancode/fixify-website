@@ -11,6 +11,7 @@ const navLinks = [
   { href: '#how-it-works', label: 'How It Works' },
   { href: '#about', label: 'About Us' },
   { href: '/assistant', label: 'AI Assistant' },
+  { href: '/mission-vision', label: 'Mission & Vision' },
 ];
 
 export function Header() {

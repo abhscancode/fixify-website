@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Wrench, Twitter, Facebook, Linkedin, Instagram, Mail, Phone, MapPin, Heart, Award, Shield, Clock } from 'lucide-react';
+import { Wrench, Linkedin, Instagram, Mail, Phone, MapPin, Heart, Award, Shield, Clock } from 'lucide-react';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -26,10 +26,18 @@ export function Footer() {
   ];
 
   const socialLinks = [
-    { href: "#", icon: Twitter, label: "Twitter", color: "hover:text-blue-500" },
-    { href: "#", icon: Facebook, label: "Facebook", color: "hover:text-blue-600" },
-    { href: "#", icon: Linkedin, label: "LinkedIn", color: "hover:text-blue-700" },
-    { href: "#", icon: Instagram, label: "Instagram", color: "hover:text-pink-500" }
+    { 
+      href: "https://www.linkedin.com/in/fixify-home-services-64698b378/", 
+      icon: Linkedin, 
+      label: "LinkedIn", 
+      color: "hover:text-blue-600" 
+    },
+    { 
+      href: "https://www.instagram.com/fixify_home_services/", 
+      icon: Instagram, 
+      label: "Instagram", 
+      color: "hover:text-pink-500" 
+    }
   ];
 
   const trustBadges = [
@@ -39,13 +47,15 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 border-t border-orange-200/50">
-      {/* Decorative Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-10 left-1/4 w-20 h-20 bg-orange-200/30 rounded-full blur-xl"></div>
-        <div className="absolute top-20 right-1/3 w-16 h-16 bg-amber-200/40 rounded-full blur-lg"></div>
-        <div className="absolute bottom-20 left-1/2 w-24 h-24 bg-yellow-200/20 rounded-full blur-2xl"></div>
+    <footer className="relative bg-white border-t border-gray-200">
+      {/* Subtle background elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-30" />
+        <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-blue-100 rounded-full blur-3xl opacity-20" />
       </div>
+
+      {/* Minimal grid pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,.02)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
       <div className="container mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 relative">
         {/* Main Footer Content */}
@@ -53,46 +63,46 @@ export function Footer() {
           {/* Brand Section */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 bg-gradient-to-br from-orange-400 to-amber-500 rounded-xl shadow-lg">
+              <div className="p-2 bg-blue-600 rounded-xl shadow-md">
                 <Wrench className="h-7 w-7 text-white" />
               </div>
               <div>
-                <span className="text-2xl font-bold font-headline bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
+                <span className="text-2xl font-bold font-headline text-gray-900">
                   Fixify
                 </span>
-                <p className="text-xs text-orange-600/70 font-medium">Professional Care</p>
+                <p className="text-xs text-blue-600 font-medium">Professional Care</p>
               </div>
             </div>
-            <p className="text-amber-800/80 leading-relaxed mb-6 text-sm">
+            <p className="text-gray-600 leading-relaxed mb-6">
               India's most trusted appliance repair service. We bring expert solutions right to your doorstep with guaranteed satisfaction.
             </p>
             
             {/* Contact Info */}
             <div className="space-y-3 mb-6">
-              <div className="flex items-center gap-3 text-amber-700/80">
-                <Phone className="h-4 w-4 text-orange-500" />
-                <a href="tel:9311051081" className="text-sm hover:text-orange-600 transition-colors">
-                  9311051081
+              <div className="flex items-center gap-3 text-gray-700">
+                <Phone className="h-4 w-4 text-blue-600" />
+                <a href="tel:9311322323" className="hover:text-blue-600 transition-colors">
+                  9311322323
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-amber-700/80">
-                <Mail className="h-4 w-4 text-orange-500" />
-                <a href="mailto:fixifyservices007@gmail.com" className="text-sm hover:text-orange-600 transition-colors">
+              <div className="flex items-center gap-3 text-gray-700">
+                <Mail className="h-4 w-4 text-blue-600" />
+                <a href="mailto:fixifyservices007@gmail.com" className="hover:text-blue-600 transition-colors">
                   fixifyservices007@gmail.com
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-amber-700/80">
-                <MapPin className="h-4 w-4 text-orange-500" />
-                <span className="text-sm">Pan India Service</span>
+              <div className="flex items-center gap-3 text-gray-700">
+                <MapPin className="h-4 w-4 text-blue-600" />
+                <span>Pan India Service</span>
               </div>
             </div>
 
             {/* Trust Badges */}
             <div className="flex flex-wrap gap-2">
               {trustBadges.map((badge, index) => (
-                <div key={index} className="flex items-center gap-1 bg-white/60 px-2 py-1 rounded-full border border-orange-200/50">
-                  <badge.icon className="h-3 w-3 text-orange-500" />
-                  <span className="text-xs text-amber-800 font-medium">{badge.text}</span>
+                <div key={index} className="flex items-center gap-1 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                  <badge.icon className="h-3 w-3 text-blue-600" />
+                  <span className="text-xs text-gray-700 font-medium">{badge.text}</span>
                 </div>
               ))}
             </div>
@@ -100,16 +110,16 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold text-amber-900 mb-6 relative">
+            <h3 className="text-lg font-semibold text-gray-900 mb-6 relative">
               Quick Links
-              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-orange-400 to-amber-400 rounded-full"></span>
+              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-blue-600 rounded-full" />
             </h3>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
                   <Link 
                     href={link.href} 
-                    className="text-amber-700/80 hover:text-orange-600 transition-colors duration-200 text-sm font-medium hover:translate-x-1 transform transition-transform inline-block"
+                    className="text-gray-600 hover:text-blue-600 transition-colors duration-200 font-medium hover:translate-x-1 transform transition-transform inline-block"
                   >
                     {link.label}
                   </Link>
@@ -120,16 +130,16 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-lg font-semibold text-amber-900 mb-6 relative">
+            <h3 className="text-lg font-semibold text-gray-900 mb-6 relative">
               Our Services
-              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-orange-400 to-amber-400 rounded-full"></span>
+              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-blue-600 rounded-full" />
             </h3>
             <ul className="space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
                   <Link 
                     href={service.href} 
-                    className="text-amber-700/80 hover:text-orange-600 transition-colors duration-200 text-sm font-medium hover:translate-x-1 transform transition-transform inline-block"
+                    className="text-gray-600 hover:text-blue-600 transition-colors duration-200 font-medium hover:translate-x-1 transform transition-transform inline-block"
                   >
                     {service.label}
                   </Link>
@@ -140,16 +150,16 @@ export function Footer() {
 
           {/* Support & Social */}
           <div>
-            <h3 className="text-lg font-semibold text-amber-900 mb-6 relative">
+            <h3 className="text-lg font-semibold text-gray-900 mb-6 relative">
               Support
-              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-orange-400 to-amber-400 rounded-full"></span>
+              <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-blue-600 rounded-full" />
             </h3>
             <ul className="space-y-3 mb-8">
               {support.map((item, index) => (
                 <li key={index}>
                   <Link 
                     href={item.href} 
-                    className="text-amber-700/80 hover:text-orange-600 transition-colors duration-200 text-sm font-medium hover:translate-x-1 transform transition-transform inline-block"
+                    className="text-gray-600 hover:text-blue-600 transition-colors duration-200 font-medium hover:translate-x-1 transform transition-transform inline-block"
                   >
                     {item.label}
                   </Link>
@@ -159,16 +169,18 @@ export function Footer() {
 
             {/* Social Links */}
             <div>
-              <h4 className="text-sm font-semibold text-amber-900 mb-4">Follow Us</h4>
+              <h4 className="font-semibold text-gray-900 mb-4">Follow Us</h4>
               <div className="flex gap-3">
                 {socialLinks.map((social, index) => (
                   <Link 
                     key={index}
                     href={social.href} 
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="p-3 bg-white/70 hover:bg-white rounded-xl border border-orange-200/50 hover:border-orange-300 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group"
+                    className="p-3 bg-white hover:bg-blue-50 rounded-xl border border-gray-200 hover:border-blue-200 transition-all duration-300 hover:shadow-md hover:-translate-y-1 group"
                   >
-                    <social.icon className={`h-5 w-5 text-amber-600 ${social.color} transition-colors group-hover:scale-110 transform transition-transform`} />
+                    <social.icon className={`h-5 w-5 text-gray-600 ${social.color} transition-colors group-hover:scale-110 transform transition-transform`} />
                   </Link>
                 ))}
               </div>
@@ -177,18 +189,18 @@ export function Footer() {
         </div>
 
         {/* Newsletter Section */}
-        <div className="mt-12 pt-8 border-t border-orange-200/50">
-          <div className="bg-gradient-to-r from-orange-100/80 to-amber-100/80 rounded-2xl p-8 border border-orange-200/30">
+        <div className="mt-12 pt-8 border-t border-gray-200">
+          <div className="bg-blue-50 rounded-2xl p-8 border border-blue-100">
             <div className="text-center max-w-2xl mx-auto">
-              <h3 className="text-xl font-bold text-amber-900 mb-2">Stay Updated</h3>
-              <p className="text-amber-700/80 mb-6 text-sm">Get maintenance tips, exclusive offers, and service updates delivered to your inbox.</p>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Stay Updated</h3>
+              <p className="text-gray-600 mb-6">Get maintenance tips, exclusive offers, and service updates delivered to your inbox.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
                 <input 
                   type="email" 
                   placeholder="Enter your email"
-                  className="flex-1 px-4 py-3 rounded-xl border border-orange-200 bg-white/80 text-amber-900 placeholder-amber-600/60 focus:outline-none focus:ring-2 focus:ring-orange-300 focus:border-transparent text-sm"
+                  className="flex-1 px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
-                <button className="px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl font-semibold hover:from-orange-600 hover:to-amber-600 transition-all duration-300 shadow-lg hover:shadow-xl text-sm">
+                <button className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg">
                   Subscribe
                 </button>
               </div>
@@ -197,28 +209,28 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-orange-200/50">
+        <div className="mt-12 pt-8 border-t border-gray-200">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <div className="flex items-center gap-2 text-amber-700/70 text-sm">
+            <div className="flex items-center gap-2 text-gray-500">
               <span>© {currentYear} Fixify Inc. All rights reserved.</span>
             </div>
             
-            <div className="flex items-center gap-6 text-sm">
-              <Link href="#" className="text-amber-700/70 hover:text-orange-600 transition-colors">
+            <div className="flex items-center gap-6">
+              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="#" className="text-amber-700/70 hover:text-orange-600 transition-colors">
+              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors">
                 Terms of Service
               </Link>
-              <Link href="#" className="text-amber-700/70 hover:text-orange-600 transition-colors">
+              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors">
                 Warranty
               </Link>
             </div>
 
-            <div className="flex items-center gap-2 text-amber-700/70 text-sm">
+            <div className="flex items-center gap-2 text-gray-500">
               <span>Made with</span>
               <Heart className="h-4 w-4 text-red-500 fill-current" />
-              <span> by Abhs in India</span>
+              <span>in India</span>
             </div>
           </div>
         </div>
