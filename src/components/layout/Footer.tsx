@@ -236,10 +236,19 @@ export function Footer() {
                 href="https://github.com/abhscancode" 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 ml-1 px-3 py-1.5 bg-gray-100 hover:bg-gray-800 text-gray-700 hover:text-white rounded-lg transition-all duration-300 group hover:shadow-md"
+                className="flex items-center gap-2 ml-1 px-3 py-1.5 bg-gray-100 hover:bg-gray-800 text-gray-700 hover:text-white rounded-lg transition-all duration-300 group hover:shadow-md relative overflow-hidden"
               >
-                <Github className="h-4 w-4 group-hover:scale-110 transition-transform" />
-                <span className="font-medium">abhscancode</span>
+                {/* Subtle background shine effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                
+                {/* Animated GitHub icon with multiple effects */}
+                <div className="relative">
+                  <Github className="h-4 w-4 group-hover:scale-110 transition-all duration-300 animate-bounce group-hover:animate-spin" style={{animationDuration: '2s'}} />
+                  {/* Subtle glow effect */}
+                  <div className="absolute inset-0 h-4 w-4 bg-blue-400 rounded-full blur-sm opacity-0 group-hover:opacity-30 transition-opacity duration-300 animate-ping"></div>
+                </div>
+                
+                <span className="font-medium relative z-10">abhscancode</span>
               </Link>
             </div>
           </div>
