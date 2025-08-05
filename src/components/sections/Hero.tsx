@@ -87,7 +87,7 @@ export function Hero() {
               <div className="relative bg-white rounded-2xl p-4 shadow-2xl border border-gray-100/50 backdrop-blur-sm">
                 <div className="relative overflow-hidden rounded-xl">
                   <Image
-                    src="/images/fix2.jpg"
+                    src="/images/fix15.jpg"
                     alt="Professional technician using AI diagnostics"
                     width={600}
                     height={400}
