@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Wrench, Linkedin, Instagram, Mail, Phone, MapPin, Heart, Award, Shield, Clock } from 'lucide-react';
+import { Wrench, Linkedin, Instagram, Mail, Phone, MapPin, Heart, Award, Shield, Clock, Github } from 'lucide-react';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -208,29 +208,39 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Enhanced Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-gray-200">
-          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <div className="flex items-center gap-2 text-gray-500">
+          <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
+            <div className="flex items-center gap-2 text-gray-500 text-sm">
               <span>© {currentYear} Fixify Inc. All rights reserved.</span>
             </div>
             
             <div className="flex items-center gap-6">
-              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors">
+              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors text-sm">
                 Privacy Policy
               </Link>
-              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors">
+              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors text-sm">
                 Terms of Service
               </Link>
-              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors">
+              <Link href="#" className="text-gray-500 hover:text-blue-600 transition-colors text-sm">
                 Warranty
               </Link>
             </div>
 
-            <div className="flex items-center gap-2 text-gray-500">
+            {/* Enhanced Made with Love section */}
+            <div className="flex items-center gap-2 text-gray-500 text-sm">
               <span>Made with</span>
-              <Heart className="h-4 w-4 text-red-500 fill-current" />
-              <span>in India</span>
+              <Heart className="h-4 w-4 text-red-500 fill-current animate-pulse" />
+              <span>in India by</span>
+              <Link 
+                href="https://github.com/abhscancode" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 ml-1 px-3 py-1.5 bg-gray-100 hover:bg-gray-800 text-gray-700 hover:text-white rounded-lg transition-all duration-300 group hover:shadow-md"
+              >
+                <Github className="h-4 w-4 group-hover:scale-110 transition-transform" />
+                <span className="font-medium">abhscancode</span>
+              </Link>
             </div>
           </div>
         </div>
