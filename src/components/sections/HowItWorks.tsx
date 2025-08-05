@@ -1,157 +1,210 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Zap, Map, Users, LineChart, Cpu, Smile, CheckCircle, Search, Settings, Gift } from 'lucide-react';
+import { 
+  Smartphone, 
+  Brain, 
+  UserCheck, 
+  Wrench, 
+  CheckCircle, 
+  ArrowRight,
+  MapPin,
+  Clock,
+  Star
+} from 'lucide-react';
 
-const challenges = [
+const processSteps = [
   {
-    title: 'Limited Reach',
-    description: 'Significant service gaps in India\'s Tier 2, 3, and 4 cities, leaving customers underserved.',
+    icon: <Smartphone className="h-8 w-8 text-white" />,
+    title: 'Book Service',
+    description: 'Schedule your appliance repair through our intuitive platform or mobile app. Describe the issue and we\'ll handle the rest.',
+    details: ['Online booking system', 'Instant confirmation', 'Flexible scheduling'],
+    stepNumber: '01',
   },
   {
-    title: 'Operational Inefficiencies',
-    description: 'Seasonal spikes and a shortage of skilled technicians lead to missed opportunities.',
+    icon: <Brain className="h-8 w-8 text-white" />,
+    title: 'AI Analysis',
+    description: 'Our advanced AI system analyzes your appliance issue and matches you with the most qualified technician in your area.',
+    details: ['Smart problem diagnosis', 'Technician matching', 'Parts preparation'],
+    stepNumber: '02',
   },
   {
-    title: 'High Fixed Costs',
-    description: 'Traditional field operations models incur high fixed costs, impacting profitability.',
+    icon: <UserCheck className="h-8 w-8 text-white" />,
+    title: 'Expert Assignment',
+    description: 'A certified technician with expertise in your specific appliance brand is assigned and dispatched to your location.',
+    details: ['Verified professionals', 'Real-time tracking', 'Direct communication'],
+    stepNumber: '03',
   },
   {
-    title: 'Poor Accountability',
-    description: 'Legacy systems lack robust SLA tracking, leading to inconsistent service quality.',
+    icon: <Wrench className="h-8 w-8 text-white" />,
+    title: 'Professional Repair',
+    description: 'Our technician performs the repair using genuine parts and industry-best practices, ensuring long-lasting results.',
+    details: ['Genuine parts only', 'Quality workmanship', 'On-site testing'],
+    stepNumber: '04',
+  },
+  {
+    icon: <CheckCircle className="h-8 w-8 text-white" />,
+    title: 'Service Complete',
+    description: 'Receive digital confirmation, warranty documentation, and maintenance tips to keep your appliance running smoothly.',
+    details: ['Digital receipt', 'Warranty coverage', 'Maintenance guidance'],
+    stepNumber: '05',
   },
 ];
 
-const solutions = [
+const benefits = [
   {
-    icon: <Users className="h-8 w-8 text-primary" />,
-    title: 'On-Demand Talent Pool',
-    description: 'Access to a vast network of skilled gig technicians on demand.',
+    icon: <Clock className="h-6 w-6 text-blue-600" />,
+    title: 'Same-Day Service',
+    description: 'Get your appliances fixed within hours, not days.',
   },
   {
-    icon: <LineChart className="h-8 w-8 text-primary" />,
-    title: 'Real-time Tracking',
-    description: 'Monitor job status and SLA adherence with live updates and analytics.',
+    icon: <MapPin className="h-6 w-6 text-blue-600" />,
+    title: 'Nationwide Coverage',
+    description: 'Available in over 15,000+ locations across India.',
   },
   {
-    icon: <Map className="h-8 w-8 text-primary" />,
-    title: 'Extensive Coverage',
-    description: 'Reaching over 15,000 PIN codes across India for unparalleled last-mile service.',
-  },
-  {
-    icon: <Zap className="h-8 w-8 text-primary" />,
-    title: 'Flexible Cost Model',
-    description: 'Pay-per-task operations significantly reduce fixed field service costs.',
-  },
-  {
-    icon: <Cpu className="h-8 w-8 text-primary" />,
-    title: 'AI-Powered Matching',
-    description: 'Intelligent auto-assignment ensures the right technician for every job.',
-  },
-  {
-    icon: <Smile className="h-8 w-8 text-primary" />,
-    title: 'Enhanced Customer Experience',
-    description: 'Faster response times and consistent service quality lead to higher satisfaction.',
+    icon: <Star className="h-6 w-6 text-blue-600" />,
+    title: 'Guaranteed Quality',
+    description: '100% satisfaction guarantee with warranty protection.',
   },
 ];
-
-const workflowSteps = [
-  {
-    icon: <Search className="h-8 w-8 text-primary" />,
-    title: 'Request Service',
-    description: 'Clients submit service requests via the Fixify platform.',
-  },
-  {
-    icon: <Cpu className="h-8 w-8 text-primary" />,
-    title: 'AI Assignment',
-    description: 'AI algorithm matches the best-suited technician.',
-  },
-  {
-    icon: <Settings className="h-8 w-8 text-primary" />,
-    title: 'Task Completion',
-    description: 'Technician completes the job, and the task is closed.',
-  },
-  {
-    icon: <CheckCircle className="h-8 w-8 text-primary" />,
-    title: 'Client Feedback',
-    description: 'Clients provide feedback, ensuring quality control.',
-  },
-  {
-    icon: <Gift className="h-8 w-8 text-primary" />,
-    title: 'Weekly Payout',
-    description: 'Technicians receive timely weekly payouts for their work.',
-  },
-];
-
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-secondary py-20 sm:py-28">
-      <div className="container mx-auto max-w-7xl px-4 space-y-20">
+    <section id="how-it-works" className="relative bg-white py-24 overflow-hidden">
+      {/* Subtle background elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-20 right-20 w-72 h-72 bg-blue-50 rounded-full blur-2xl opacity-40"></div>
+        <div className="absolute bottom-32 left-20 w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-20"></div>
+      </div>
+
+      <div className="container relative mx-auto max-w-7xl px-4 space-y-20">
         
-        <div>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-              The Challenge in Field Services
-            </h2>
+        {/* Section Header */}
+        <div className="mx-auto max-w-3xl text-center animate-in slide-in-from-bottom-4 duration-700">
+          <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 border border-blue-100 shadow-sm mb-6">
+            <Wrench className="w-4 h-4 text-blue-600 mr-2" />
+            <span className="text-sm font-medium text-blue-700">How We Work</span>
           </div>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {challenges.map((item) => (
-              <Card key={item.title} className="text-center">
-                <CardHeader>
-                  <CardTitle className="font-headline">{item.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{item.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          
+          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-gray-900 mb-6">
+            Simple Process,
+            <span className="block text-blue-600">Exceptional Results</span>
+          </h2>
+          
+          <p className="text-lg text-gray-600 leading-relaxed">
+            Our streamlined 5-step process ensures your appliances are repaired quickly, efficiently, and to the highest standards of quality.
+          </p>
         </div>
 
-        <div>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-              Fixify's Innovative Solution
-            </h2>
-             <p className="mt-4 text-lg text-muted-foreground">
-              Fixify leverages technology and a vast network to address critical challenges in field services.
-            </p>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {solutions.map((item) => (
-              <div key={item.title} className="flex items-start gap-4">
-                <div className="flex-shrink-0 rounded-full bg-background p-3">{item.icon}</div>
-                <div>
-                  <h3 className="font-headline text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-muted-foreground">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        
-        <div>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-              Our Seamless Workflow
-            </h2>
-             <p className="mt-4 text-lg text-muted-foreground">
-              Fixify simplifies field service management into five easy steps.
-            </p>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-5">
-            {workflowSteps.map((step, index) => (
-               <div key={index} className="relative flex flex-col items-center text-center">
-                <div className="rounded-full bg-background p-4 border-2 border-primary">{step.icon}</div>
-                <h3 className="mt-4 font-headline text-lg font-semibold">{step.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{step.description}</p>
-                {index < workflowSteps.length - 1 && (
-                  <div className="absolute top-8 left-1/2 w-full h-0.5 bg-border -z-10 hidden md:block" />
+        {/* Process Steps */}
+        <div className="relative animate-in slide-in-from-bottom-4 duration-700 delay-200">
+          {/* Connection Line */}
+          <div className="absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-blue-200 to-transparent hidden lg:block"></div>
+          
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step, index) => (
+              <div 
+                key={index} 
+                className="group relative animate-in slide-in-from-bottom-4 duration-700"
+                style={{ animationDelay: `${index * 150}ms` }}
+              >
+                {/* Step Card */}
+                <Card className="relative bg-white border border-gray-200 hover:border-blue-200 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
+                  {/* Step Number Badge */}
+                  <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold flex items-center justify-center shadow-lg z-10">
+                    {step.stepNumber}
+                  </div>
+                  
+                  <CardHeader className="text-center p-6">
+                    {/* Icon Container */}
+                    <div className="relative mx-auto w-16 h-16 rounded-xl bg-blue-600 group-hover:bg-blue-700 shadow-lg group-hover:shadow-xl flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105">
+                      {step.icon}
+                      <div className="absolute inset-0 rounded-xl bg-blue-600 blur-lg opacity-20 group-hover:opacity-30 transition-opacity duration-300"></div>
+                    </div>
+                    
+                    <CardTitle className="font-headline text-lg text-gray-900 group-hover:text-blue-600 transition-colors duration-300 mb-3">
+                      {step.title}
+                    </CardTitle>
+                  </CardHeader>
+                  
+                  <CardContent className="px-6 pb-6">
+                    <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                      {step.description}
+                    </p>
+                    
+                    {/* Detail Points */}
+                    <div className="space-y-2">
+                      {step.details.map((detail, detailIndex) => (
+                        <div key={detailIndex} className="flex items-center text-xs text-gray-500">
+                          <div className="w-1 h-1 rounded-full bg-blue-400 mr-2"></div>
+                          {detail}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                  
+                  {/* Hover Indicator */}
+                  <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-blue-600 group-hover:w-12 transition-all duration-300"></div>
+                </Card>
+
+                {/* Arrow Connector (Desktop) */}
+                {index < processSteps.length - 1 && (
+                  <div className="hidden lg:block absolute top-20 -right-4 z-20">
+                    <ArrowRight className="w-6 h-6 text-blue-300" />
+                  </div>
                 )}
               </div>
             ))}
           </div>
         </div>
 
+        {/* Benefits Section */}
+        <div className="animate-in slide-in-from-bottom-4 duration-700 delay-500">
+          <div className="bg-gray-50 rounded-2xl p-8 lg:p-12">
+            <div className="text-center mb-10">
+              <h3 className="font-headline text-2xl font-bold text-gray-900 mb-4">
+                Why Choose Fixify?
+              </h3>
+              <p className="text-gray-600">
+                Experience the difference with our commitment to excellence
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {benefits.map((benefit, index) => (
+                <div 
+                  key={index} 
+                  className="group text-center animate-in slide-in-from-bottom-4 duration-700"
+                  style={{ animationDelay: `${(index + 6) * 100}ms` }}
+                >
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-blue-100 group-hover:bg-blue-200 transition-colors duration-300 mb-4">
+                    {benefit.icon}
+                  </div>
+                  <h4 className="font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-300">
+                    {benefit.title}
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {benefit.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center animate-in slide-in-from-bottom-4 duration-700 delay-700">
+          <div className="bg-blue-600 rounded-2xl p-8 lg:p-12 text-white">
+            <h3 className="font-headline text-2xl font-bold mb-4">
+              Ready to Experience Professional Service?
+            </h3>
+            <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+              Join thousands of satisfied customers who trust Fixify for all their appliance repair needs.
+            </p>
+            <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 shadow-lg hover:shadow-xl">
+              Schedule Service Now
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );
