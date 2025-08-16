@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Menu, X, Wrench, Phone, MessageSquare } from 'lucide-react';
+import { Menu, X, Wrench, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
@@ -24,37 +24,36 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // theme tokens (tweak if you want it lighter/darker)
-  const baseNavy = '#132447';   // lighter dark-blue
-  const solidNavy = '#0f1e3a';  // a touch deeper for scrolled
-
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
-        isScrolled
-          ? 'backdrop-blur-md shadow-lg'
-          : 'backdrop-blur-sm'
-      }`}
+        isScrolled ? 'backdrop-blur-md shadow-sm' : 'backdrop-blur-sm'
+      } border-slate-200`}
       style={{
-        backgroundColor: isScrolled ? `${solidNavy}F2` : `${baseNavy}B3`, // hex + alpha
-        borderColor: 'rgba(255,255,255,0.08)',
-        boxShadow: isScrolled ? '0 8px 24px rgba(0,0,0,0.25)' : undefined,
+        // White base with a very light warm tint (subtle)
+        background:
+          isScrolled
+            ? 'linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.96))'
+            : 'linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,249,219,0.92))',
       }}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 lg:h-18 items-center justify-between">
-
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group z-10">
             <div className="relative">
-              <div className="absolute inset-0 rounded-xl blur-sm opacity-25 group-hover:opacity-40 transition-opacity duration-300"
-                   style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)' }} />
-              <div className="relative p-2.5 rounded-xl shadow-lg group-hover:shadow-xl group-hover:scale-105 transition-all duration-300"
-                   style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)' }}>
+              <div
+                className="absolute inset-0 rounded-xl blur-sm opacity-25 group-hover:opacity-40 transition-opacity duration-300"
+                style={{ background: 'linear-gradient(135deg,#fde68a,#f59e0b)' }}
+              />
+              <div
+                className="relative p-2.5 rounded-xl shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300"
+                style={{ background: 'linear-gradient(135deg,#fde68a,#f59e0b)' }}
+              >
                 <Wrench className="h-5 w-5 text-white" />
               </div>
             </div>
-            <span className="text-xl lg:text-2xl font-bold font-headline text-white/95 group-hover:text-white transition-colors duration-300">
+            <span className="text-xl lg:text-2xl font-bold font-headline text-slate-900 group-hover:text-black transition-colors duration-300">
               Fixify
             </span>
           </Link>
@@ -65,21 +64,21 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative px-4 py-2 text-sm font-medium text-slate-200 rounded-lg transition-all duration-300 hover:text-white hover:bg-white/5 group"
+                className="relative px-4 py-2 text-sm font-medium text-slate-700 rounded-lg transition-all duration-300 hover:text-black hover:bg-amber-50/70 group"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-blue-500 transition-all duration-300 group-hover:w-3/4 -translate-x-1/2 rounded-full" />
+                <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-300 group-hover:w-3/4 -translate-x-1/2 rounded-full" />
               </Link>
             ))}
           </nav>
 
-          {/* Desktop CTA (Contact only) */}
+          {/* Desktop CTA (Contact) */}
           <div className="hidden md:flex items-center gap-3">
             <Button
               variant="ghost"
               size="sm"
               asChild
-              className="text-slate-200 hover:text-white hover:bg-white/5 transition-all duration-300 font-medium"
+              className="text-slate-800 hover:text-black hover:bg-amber-50/70 transition-all duration-300 font-medium"
             >
               <a href="tel:+919311322323" className="flex items-center">
                 <Phone className="w-4 h-4 mr-2" />
@@ -95,7 +94,7 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-slate-200 hover:text-white hover:bg-white/5 transition-all duration-300 p-2"
+                  className="text-slate-800 hover:text-black hover:bg-amber-50/70 transition-all duration-300 p-2"
                 >
                   <Menu className="h-6 w-6" />
                   <span className="sr-only">Open menu</span>
@@ -104,34 +103,34 @@ export function Header() {
 
               <SheetContent
                 side="right"
-                className="w-full sm:w-[380px] border-l"
+                className="w-full sm:w-[380px] border-l border-slate-200"
                 style={{
-                  backgroundColor: `${solidNavy}F2`,
-                  borderColor: 'rgba(255,255,255,0.08)',
-                  color: 'white',
+                  background:
+                    'linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,250,230,0.98))',
+                  color: 'rgb(15 23 42)', // slate-900
                 }}
               >
                 <div className="flex flex-col h-full">
-
                   {/* Mobile Header */}
-                  <div className="flex items-center justify-between py-4 border-b"
-                       style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+                  <div className="flex items-center justify-between py-4 border-b border-slate-200">
                     <Link
                       href="/"
                       className="flex items-center gap-3 group"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      <div className="p-2.5 rounded-xl shadow-lg"
-                           style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)' }}>
+                      <div
+                        className="p-2.5 rounded-xl shadow-sm"
+                        style={{ background: 'linear-gradient(135deg,#fde68a,#f59e0b)' }}
+                      >
                         <Wrench className="h-5 w-5 text-white" />
                       </div>
-                      <span className="text-xl font-bold font-headline text-white">Fixify</span>
+                      <span className="text-xl font-bold font-headline text-slate-900">Fixify</span>
                     </Link>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => setIsMenuOpen(false)}
-                      className="text-slate-300 hover:text-white hover:bg-white/5 p-2 rounded-lg"
+                      className="text-slate-700 hover:text-black hover:bg-amber-50/70 p-2 rounded-lg"
                     >
                       <X className="h-5 w-5" />
                       <span className="sr-only">Close menu</span>
@@ -145,23 +144,23 @@ export function Header() {
                         <Link
                           key={link.href}
                           href={link.href}
-                          className="flex items-center px-4 py-3 text-base font-medium text-slate-200 hover:text-white hover:bg-white/5 rounded-xl transition-all duration-300 group"
+                          className="flex items-center px-4 py-3 text-base font-medium text-slate-800 hover:text-black hover:bg-amber-50/70 rounded-xl transition-all duration-300 group"
                           onClick={() => setIsMenuOpen(false)}
                           style={{ animationDelay: `${index * 100}ms` }}
                         >
                           <span className="flex-1">{link.label}</span>
-                          <div className="w-2 h-2 bg-blue-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <div className="w-2 h-2 bg-amber-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </Link>
                       ))}
                     </div>
                   </nav>
 
-                  {/* Mobile CTA (Contact only) */}
-                  <div className="pt-6 pb-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+                  {/* Mobile CTA (Contact) */}
+                  <div className="pt-6 pb-4 border-t border-slate-200">
                     <Button
                       variant="outline"
                       asChild
-                      className="w-full justify-start border-white/15 text-slate-200 hover:text-white hover:bg-white/5 hover:border-white/25 transition-all duration-300 py-3"
+                      className="w-full justify-start border-slate-300 text-slate-900 hover:text-black hover:bg-amber-50/70 hover:border-slate-400 transition-all duration-300 py-3"
                     >
                       <a href="tel:+919311322323" className="flex items-center" onClick={() => setIsMenuOpen(false)}>
                         <Phone className="w-4 h-4 mr-3" />

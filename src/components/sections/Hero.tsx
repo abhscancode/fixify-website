@@ -54,31 +54,58 @@ export function Hero({
 
   return (
     <section id="hero" className="relative min-h-screen overflow-hidden">
-      {/* Softer background */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_20%_20%,rgba(59,130,246,0.25),transparent_60%),radial-gradient(50%_50%_at_80%_0%,rgba(99,102,241,0.2),transparent_60%),linear-gradient(180deg,#1e293b_0%,#1e293b_40%,#0f172a_100%)]" />
-      <div className="absolute inset-0 -z-10 opacity-15" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.25) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
+      {/* Background: white with a very light warm yellow wash + soft shapes */}
+      <div className="absolute inset-0 -z-10 bg-white" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(65%_65%_at_85%_45%,rgba(255,235,150,0.35),transparent_60%),radial-gradient(50%_50%_at_15%_80%,rgba(255,245,200,0.5),transparent_50%)]" />
+      {/* faint line waves like the reference */}
+      <div
+        className="pointer-events-none absolute -z-10 inset-0 opacity-[0.18]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 20% 15%, rgba(0,0,0,0.08) 1px, transparent 1px), radial-gradient(circle at 80% 70%, rgba(0,0,0,0.06) 1px, transparent 1px)',
+          backgroundSize: '28px 28px, 34px 34px',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute -z-10 right-[-12%] top-[8%] h-[70vmin] w-[70vmin] rounded-full"
+        style={{
+          background:
+            'radial-gradient(closest-side, rgba(255,230,140,0.5), rgba(255,230,140,0.12), transparent)',
+          filter: 'blur(6px)',
+        }}
+      />
 
       <div className="container relative mx-auto px-4 pt-10 pb-20 md:pt-16 md:pb-28">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          {/* Left: Service-first copy */}
+          {/* Left: copy */}
           <div className="text-center lg:text-left space-y-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur">
-              <ShieldCheck className="w-4 h-4 text-white" />
-              <span className="text-xs font-medium text-white/90">Trusted, human experts — tech‑enabled platform</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100/80 ring-1 ring-amber-300/60">
+              <ShieldCheck className="w-4 h-4 text-amber-700" />
+              <span className="text-xs font-medium text-slate-800">
+                Trusted, human experts — tech-enabled platform
+              </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl xl:text-6xl font-extrabold leading-tight text-white">
-              Home Appliance Service — Fast, Reliable, Nearby
+            <h1 className="text-4xl md:text-5xl xl:text-6xl font-extrabold leading-tight text-slate-900">
+              Home Appliance Service —
+              <span className="font-extrabold"> Fast, Reliable, Nearby</span>
             </h1>
-            <p className="text-base md:text-lg text-white/70 max-w-2xl mx-auto lg:mx-0">
-              Book verified technicians for AC, fridge, washer, RO and more. Upfront pricing, on‑time arrival, and service warranty. No AI gimmicks — real people, real fixes.
+            <p className="text-base md:text-lg text-slate-700 max-w-2xl mx-auto lg:mx-0">
+              Book verified technicians for AC, fridge, washer, RO and more. Upfront pricing, on-time
+              arrival, and service warranty. No AI gimmicks — real people, real fixes.
             </p>
 
             {/* Quick service tags */}
             <ul className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
               {services.map((s) => (
-                <li key={s} className="text-sm text-white/90 bg-white/10 hover:bg-white/15 rounded-full px-3 py-1.5 ring-1 ring-white/15 transition">
-                  <span className="inline-flex items-center gap-2"><Wrench className="w-4 h-4" />{s}</span>
+                <li
+                  key={s}
+                  className="text-sm text-slate-800 bg-amber-50 hover:bg-amber-100 rounded-full px-3 py-1.5 ring-1 ring-amber-300/70 transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Wrench className="w-4 h-4 text-amber-700" />
+                    {s}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -93,94 +120,119 @@ export function Hero({
 
             {/* CTA row */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg hover:shadow-xl">
+              <Button
+                size="lg"
+                className="bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-xl shadow-sm"
+              >
                 Book a Service <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <a href="#contact" className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white px-6 py-3 text-base">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-black px-6 py-3 text-base"
+              >
                 Get a Free Quote
               </a>
             </div>
           </div>
 
-          {/* Right: Decorative technician image */}
-          <div className="pointer-events-none relative hidden lg:block opacity-90">
-            <div className="relative w-[600px] h-[460px]">
-              <Image src="/images/fix15.jpg" alt="Expert technician at work" fill className="rounded-3xl shadow-2xl object-cover ring-1 ring-white/20" />
+          {/* Right: image with soft card */}
+          <div className="relative hidden lg:block">
+            <div className="relative w-[620px] h-[470px] rounded-3xl bg-white ring-1 ring-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.06)] overflow-hidden">
+              <Image
+                src="/images/fix17.png"
+                alt="Expert technician at work"
+                fill
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
         </div>
 
         {/* Locations marquee */}
         <div className="mt-12 md:mt-16">
-          <div className="flex items-center gap-2 text-white/80 mb-3">
-            <MapPin className="w-4 h-4" />
+          <div className="flex items-center gap-2 text-slate-800 mb-3">
+            <MapPin className="w-4 h-4 text-amber-700" />
             <span className="text-sm uppercase tracking-wide">We serve in</span>
           </div>
-          <div className="relative overflow-hidden rounded-xl ring-1 ring-white/15 bg-white/10">
+          <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200 bg-white">
             <ul className="flex gap-6 py-3 animate-[marquee_22s_linear_infinite] will-change-transform">
               {locations.concat(locations).map((c, i) => (
-                <li key={`${c}-${i}`} className="text-white/90 text-sm bg-white/10 px-3 py-1.5 rounded-full border border-white/15 whitespace-nowrap">{c}</li>
+                <li
+                  key={`${c}-${i}`}
+                  className="text-slate-900 text-sm bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200 whitespace-nowrap"
+                >
+                  {c}
+                </li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* Logos grid */}
-      {/* Logos strip (clean marquee) */}
-<div className="mt-10 md:mt-14">
-  <div className="flex items-center gap-2 text-white/80 mb-3">
-    <Building2 className="w-4 h-4" />
-    <span className="text-sm uppercase tracking-wide">Companies associated with us</span>
-  </div>
-
-  <div className="relative overflow-hidden rounded-xl ring-1 ring-white/10 bg-white/[0.06] px-2">
-    {/* edge fades */}
-    <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-slate-900/60 to-transparent" />
-    <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-slate-900/60 to-transparent" />
-
-    {/* marquee track */}
-    <ul className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
-      {[...logos, ...logos].map((l, i) => (
-        <li key={`${l.alt}-${i}`} className="shrink-0">
-          {/* clean, larger logo tile (no heavy box) */}
-          <div className="group relative h-16 md:h-20 w-44 md:w-56 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-xl bg-white/[0.04] ring-1 ring-white/10 group-hover:bg-white/[0.06] transition" />
-            <div className="relative h-12 md:h-16 w-36 md:w-44">
-              <Image src={l.src} alt={l.alt} fill className="object-contain" />
-            </div>
+        {/* Logos strip */}
+        <div className="mt-10 md:mt-14">
+          <div className="flex items-center gap-2 text-slate-900 mb-3">
+            <Building2 className="w-4 h-4 text-amber-700" />
+            <span className="text-sm uppercase tracking-wide">Companies associated with us</span>
           </div>
-        </li>
-      ))}
-    </ul>
-  </div>
-</div>
 
+          <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200 bg-white px-2">
+            {/* edge fades */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent" />
 
+            {/* marquee track */}
+            <ul className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
+              {[...logos, ...logos].map((l, i) => (
+                <li key={`${l.alt}-${i}`} className="shrink-0">
+                  <div className="group relative h-16 md:h-20 w-44 md:w-56 flex items-center justify-center">
+                    <div className="absolute inset-0 rounded-xl bg-amber-50 ring-1 ring-amber-200 group-hover:bg-amber-100 transition" />
+                    <div className="relative h-12 md:h-16 w-36 md:w-44">
+                      <Image src={l.src} alt={l.alt} fill className="object-contain" />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
 
       {/* keyframes for marquee */}
-      <style jsx>{`@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
       <style jsx>{`
-  @keyframes logos-marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  /* Pause for users who prefer reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    .logos-track { animation-play-state: paused !important; }
-  }
-`}</style>
-
+        @keyframes marquee {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+      `}</style>
+      <style jsx>{`
+        @keyframes logos-marquee {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .logos-track {
+            animation-play-state: paused !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    
-    <div className="rounded-2xl bg-white/10 ring-1 ring-white/15 px-4 py-3 text-center text-white">
+    <div className="rounded-2xl bg-white ring-1 ring-slate-200 px-4 py-3 text-center text-slate-900 shadow-sm">
       <div className="text-2xl font-bold leading-tight">{value}</div>
-      <div className="text-xs uppercase tracking-wide text-white/70">{label}</div>
+      <div className="text-xs uppercase tracking-wide text-slate-600">{label}</div>
     </div>
   )
 }
