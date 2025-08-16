@@ -1,132 +1,188 @@
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, Zap, Shield, Clock, Star } from 'lucide-react';
+'use client'
 
-export function Hero() {
-  return (
-    <section id="hero" className="relative min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 overflow-hidden">
-      {/* Clean animated background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 -left-32 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 -right-32 w-96 h-96 bg-blue-600/8 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s', animationDuration: '4s'}}></div>
-      </div>
-      
-      {/* Subtle dot pattern */}
-      <div className="absolute inset-0 opacity-30" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(59,130,246,0.15) 1px, transparent 0)', backgroundSize: '40px 40px'}}></div>
-      
-      <div className="container relative mx-auto px-4 pt-8 pb-16 md:pt-12 md:pb-24">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[85vh]">
-          
-          {/* Left Content */}
-          <div className="space-y-8 text-center lg:text-left">
-            
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm border border-blue-200/50 rounded-full shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <Zap className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-700">AI-Powered Technology</span>
-            </div>
-            
-            {/* Main Heading */}
-            <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
-                Fix Smarter, Not Harder
-              </h1>
-              <p className="text-xl md:text-2xl font-semibold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent animate-in fade-in slide-in-from-bottom-6 duration-700 delay-400">
-                AI-Powered Appliance Solutions
-              </p>
-            </div>
-            
-            {/* Description */}
-            <p className="text-lg text-gray-600 max-w-xl leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-600">
-              Revolutionary appliance repair service combining expert technicians with cutting-edge AI diagnostics for faster, more accurate repairs.
-            </p>
-            
-            {/* Features */}
-            <div className="flex flex-wrap gap-6 justify-center lg:justify-start animate-in fade-in slide-in-from-bottom-4 duration-700 delay-800">
-              <div className="flex items-center gap-2 text-gray-700 bg-white/50 px-3 py-2 rounded-lg">
-                <Clock className="w-4 h-4 text-blue-600" />
-                <span className="font-medium text-sm">24/7 Available</span>
-              </div>
-              <div className="flex items-center gap-2 text-gray-700 bg-white/50 px-3 py-2 rounded-lg">
-                <Shield className="w-4 h-4 text-blue-600" />
-                <span className="font-medium text-sm">100% Guaranteed</span>
-              </div>
-              <div className="flex items-center gap-2 text-gray-700 bg-white/50 px-3 py-2 rounded-lg">
-                <Star className="w-4 h-4 text-yellow-500" />
-                <span className="font-medium text-sm">5.0 Rating</span>
-              </div>
-            </div>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-in fade-in slide-in-from-bottom-4 duration-700 delay-1000">
-              <Button 
-                size="lg" 
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
-              >
-                Get Started Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-2 border-gray-200 hover:border-blue-300 text-gray-700 hover:text-blue-700 px-8 py-3 rounded-xl hover:bg-blue-50/50 transition-all duration-300"
-              >
-                How It Works
-              </Button>
-            </div>
-          </div>
-          
-          {/* Right Image */}
-          <div className="relative animate-in fade-in slide-in-from-right-8 duration-1000 delay-300">
-            <div className="relative group">
-              
-              {/* Background glow */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-400/20 to-blue-600/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              
-              {/* Main image container */}
-              <div className="relative bg-white rounded-2xl p-4 shadow-2xl border border-gray-100/50 backdrop-blur-sm">
-                <div className="relative overflow-hidden rounded-xl">
-                  <Image
-                    src="/images/fix15.jpg"
-                    alt="Professional technician using AI diagnostics"
-                    width={600}
-                    height={400}
-                    className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
-                  />
-                  
-                  {/* Overlay gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                </div>
-                
-                {/* Floating stats */}
-                <div className="absolute -top-6 -right-6 bg-white rounded-2xl p-4 shadow-xl border border-gray-100 animate-in slide-in-from-top-4 duration-700 delay-1200">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">98%</div>
-                    <div className="text-xs text-gray-600 font-medium">Success Rate</div>
-                  </div>
-                </div>
-                
-                <div className="absolute -bottom-6 -left-6 bg-blue-600 text-white rounded-2xl p-4 shadow-xl animate-in slide-in-from-bottom-4 duration-700 delay-1400">
-                  <div className="flex items-center gap-2">
-                    <Zap className="w-5 h-5" />
-                    <div>
-                      <div className="text-sm font-bold">AI Powered</div>
-                      <div className="text-xs opacity-90">Smart Diagnostics</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        {/* Bottom section with scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-blue-300 rounded-full flex justify-center p-1">
-            <div className="w-1 h-3 bg-blue-400 rounded-full animate-pulse"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+import Image from 'next/image'
+import { ArrowRight, MapPin, Wrench, Building2, ShieldCheck } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useMemo } from 'react'
+
+export type HeroProps = {
+  stats?: {
+    servicesCompleted?: number
+    citiesCovered?: number
+    technicians?: number
+    years?: number
+  }
+  services?: string[]
+  locations?: string[]
 }
+
+export function Hero({
+  stats = { servicesCompleted: 12745, citiesCovered: 38, technicians: 220, years: 7 },
+  services = [
+    'AC Repair & Service',
+    'Refrigerator Repair',
+    'Washing Machine',
+    'RO/Water Purifier',
+    'Microwave/Oven',
+    'Geyser/Water Heater',
+  ],
+  locations = [
+    'Delhi NCR',
+    'Gurugram',
+    'Noida',
+    'Ghaziabad',
+    'Faridabad',
+    'Jaipur',
+    'Lucknow',
+    'Chandigarh',
+    'Dehradun',
+  ],
+}: HeroProps) {
+  const formattedCount = (n?: number) =>
+    (n ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })
+
+  const logos = useMemo(
+    () => [
+      { src: '/images/brand1.png', alt: 'Brand 1' },
+      { src: '/images/brand2.png', alt: 'Brand 2' },
+      { src: '/images/brand3.png', alt: 'Brand 3' },
+      { src: '/images/brand4.png', alt: 'Brand 4' },
+      { src: '/images/brand5.png', alt: 'Brand 5' },
+    ],
+    []
+  )
+
+  return (
+    <section id="hero" className="relative min-h-screen overflow-hidden">
+      {/* Softer background */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_20%_20%,rgba(59,130,246,0.25),transparent_60%),radial-gradient(50%_50%_at_80%_0%,rgba(99,102,241,0.2),transparent_60%),linear-gradient(180deg,#1e293b_0%,#1e293b_40%,#0f172a_100%)]" />
+      <div className="absolute inset-0 -z-10 opacity-15" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.25) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
+
+      <div className="container relative mx-auto px-4 pt-10 pb-20 md:pt-16 md:pb-28">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          {/* Left: Service-first copy */}
+          <div className="text-center lg:text-left space-y-7">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur">
+              <ShieldCheck className="w-4 h-4 text-white" />
+              <span className="text-xs font-medium text-white/90">Trusted, human experts — tech‑enabled platform</span>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl xl:text-6xl font-extrabold leading-tight text-white">
+              Home Appliance Service — Fast, Reliable, Nearby
+            </h1>
+            <p className="text-base md:text-lg text-white/70 max-w-2xl mx-auto lg:mx-0">
+              Book verified technicians for AC, fridge, washer, RO and more. Upfront pricing, on‑time arrival, and service warranty. No AI gimmicks — real people, real fixes.
+            </p>
+
+            {/* Quick service tags */}
+            <ul className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              {services.map((s) => (
+                <li key={s} className="text-sm text-white/90 bg-white/10 hover:bg-white/15 rounded-full px-3 py-1.5 ring-1 ring-white/15 transition">
+                  <span className="inline-flex items-center gap-2"><Wrench className="w-4 h-4" />{s}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Stats */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+              <Stat label="Services Done" value={formattedCount(stats.servicesCompleted)} />
+              <Stat label="Cities" value={formattedCount(stats.citiesCovered)} />
+              <Stat label="Technicians" value={formattedCount(stats.technicians)} />
+              <Stat label="Years Experience" value={formattedCount(stats.years)} />
+            </div>
+
+            {/* CTA row */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg hover:shadow-xl">
+                Book a Service <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <a href="#contact" className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white px-6 py-3 text-base">
+                Get a Free Quote
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Decorative technician image */}
+          <div className="pointer-events-none relative hidden lg:block opacity-90">
+            <div className="relative w-[600px] h-[460px]">
+              <Image src="/images/fix15.jpg" alt="Expert technician at work" fill className="rounded-3xl shadow-2xl object-cover ring-1 ring-white/20" />
+            </div>
+          </div>
+        </div>
+
+        {/* Locations marquee */}
+        <div className="mt-12 md:mt-16">
+          <div className="flex items-center gap-2 text-white/80 mb-3">
+            <MapPin className="w-4 h-4" />
+            <span className="text-sm uppercase tracking-wide">We serve in</span>
+          </div>
+          <div className="relative overflow-hidden rounded-xl ring-1 ring-white/15 bg-white/10">
+            <ul className="flex gap-6 py-3 animate-[marquee_22s_linear_infinite] will-change-transform">
+              {locations.concat(locations).map((c, i) => (
+                <li key={`${c}-${i}`} className="text-white/90 text-sm bg-white/10 px-3 py-1.5 rounded-full border border-white/15 whitespace-nowrap">{c}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Logos grid */}
+      {/* Logos strip (clean marquee) */}
+<div className="mt-10 md:mt-14">
+  <div className="flex items-center gap-2 text-white/80 mb-3">
+    <Building2 className="w-4 h-4" />
+    <span className="text-sm uppercase tracking-wide">Companies associated with us</span>
+  </div>
+
+  <div className="relative overflow-hidden rounded-xl ring-1 ring-white/10 bg-white/[0.06] px-2">
+    {/* edge fades */}
+    <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-slate-900/60 to-transparent" />
+    <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-slate-900/60 to-transparent" />
+
+    {/* marquee track */}
+    <ul className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
+      {[...logos, ...logos].map((l, i) => (
+        <li key={`${l.alt}-${i}`} className="shrink-0">
+          {/* clean, larger logo tile (no heavy box) */}
+          <div className="group relative h-16 md:h-20 w-44 md:w-56 flex items-center justify-center">
+            <div className="absolute inset-0 rounded-xl bg-white/[0.04] ring-1 ring-white/10 group-hover:bg-white/[0.06] transition" />
+            <div className="relative h-12 md:h-16 w-36 md:w-44">
+              <Image src={l.src} alt={l.alt} fill className="object-contain" />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+
+      </div>
+
+      {/* keyframes for marquee */}
+      <style jsx>{`@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
+      <style jsx>{`
+  @keyframes logos-marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  /* Pause for users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .logos-track { animation-play-state: paused !important; }
+  }
+`}</style>
+
+    </section>
+  )
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    
+    <div className="rounded-2xl bg-white/10 ring-1 ring-white/15 px-4 py-3 text-center text-white">
+      <div className="text-2xl font-bold leading-tight">{value}</div>
+      <div className="text-xs uppercase tracking-wide text-white/70">{label}</div>
+    </div>
+  )
+}
+
+export default Hero
