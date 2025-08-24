@@ -48,20 +48,20 @@ const marketStats = [
 const companyMetrics = [
   {
     number: '100+',
-    label: 'Enterprise Clients',
-    description: 'Trusted by industry leaders like Flipkart, Livpure, and Voltas',
+    label: 'Cities Covered',
+    description: 'Extensive service coverage across major urban and rural areas',
   },
   {
     number: '50K+',
-    label: 'Verified Technicians',
-    description: 'Largest network of skilled professionals across India',
+    label: 'Jobs Completed',
+    description: 'Proven expertise with a high volume of successful service requests',
   },
   {
-    number: '15K+',
-    label: 'PIN Codes Covered',
-    description: 'Unmatched geographical reach including rural areas',
+    number: '50+',
+    label: 'Enterprise Clients',
+    description: 'Trusted by large enterprises and Extended Warranty providers',
   },
-  { number: '1K+', label: 'Daily Tasks', description: 'High-volume service fulfillment with consistent quality' },
+ { number: '1K+', label: 'Daily Tasks', description: 'High-volume service fulfillment with consistent quality' },
 ];
 
 const competitiveAdvantages = [
