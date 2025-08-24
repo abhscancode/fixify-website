@@ -3,7 +3,27 @@
 import Image from 'next/image'
 import { ArrowRight, MapPin, Wrench, Building2, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+
+// shadcn/ui bits (adjust paths if your setup differs)
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from '@/components/ui/select'
 
 export type HeroProps = {
   stats?: {
@@ -51,6 +71,95 @@ export function Hero({
     ],
     []
   )
+
+  // Modal + form state
+  const [open, setOpen] = useState(false)
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [serviceType, setServiceType] = useState<string>('')
+  const [message, setMessage] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null)
+
+  const validateINPhone = (v: string) => {
+    // allows: 10 digits starting 6-9, optionally prefixed with +91 / 0 / spaces/hyphens
+    const cleaned = v.replace(/\s|-/g, '')
+    return /^(\+?91)?0?[6-9]\d{9}$/.test(cleaned)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setStatus(null)
+
+    if (!name.trim()) {
+      setStatus({ ok: false, text: 'Please enter your name.' })
+      return
+    }
+    if (!validateINPhone(phone)) {
+      setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' })
+      return
+    }
+    if (!serviceType) {
+      setStatus({ ok: false, text: 'Please select a request type.' })
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const requestBody = {
+        name: name.trim(),
+        phone: phone.trim(),
+        serviceType,
+        message: message?.trim() || undefined,
+        source: 'hero_modal',
+      }
+
+      console.log('Sending request:', requestBody) // Debug log
+
+      // Test with the test endpoint first
+      const res = await fetch('/api/test', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(requestBody),
+      })
+
+      console.log('Response status:', res.status) // Debug log
+      
+      let data
+      try {
+        data = await res.json()
+        console.log('Response data:', data) // Debug log
+      } catch (parseErr) {
+        console.error('Failed to parse response JSON:', parseErr)
+        throw new Error('Invalid server response')
+      }
+      
+      if (!res.ok) {
+        throw new Error(data?.error || `Server error: ${res.status}`)
+      }
+      
+      setStatus({ ok: true, text: 'Thank you! Your request has been submitted successfully. We will contact you soon.' })
+      // Clear fields after successful submission
+      setName('')
+      setPhone('')
+      setServiceType('')
+      setMessage('')
+      
+      // Auto close modal after 3 seconds
+      setTimeout(() => {
+        setOpen(false)
+        setStatus(null)
+      }, 3000)
+    } catch (err) {
+      console.error('Submission error:', err)
+      setStatus({ ok: false, text: err instanceof Error ? err.message : 'Submission failed. Please try again.' })
+    } finally {
+      setSubmitting(false)
+    }
+  }
 
   return (
     <section id="hero" className="relative min-h-screen overflow-hidden">
@@ -123,6 +232,7 @@ export function Hero({
               <Button
                 size="lg"
                 className="bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-xl shadow-sm"
+                onClick={() => setOpen(true)}
               >
                 Book a Service <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
@@ -135,16 +245,19 @@ export function Hero({
             </div>
           </div>
 
-          {/* Right: image with soft card */}
+          {/* Right: image with proper aspect ratio */}
           <div className="relative hidden lg:block">
-            <div className="relative w-[620px] h-[470px] rounded-3xl bg-white ring-1 ring-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.06)] overflow-hidden">
+            <div className="relative w-full max-w-[580px] mx-auto h-[435px] rounded-3xl bg-white ring-1 ring-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.06)] overflow-hidden">
               <Image
-                src="/images/fix17.png"
-                alt="Expert technician at work"
+                src="/images/fix33.jpeg"
+                alt="Expert technician providing professional appliance repair service"
                 fill
-                className="object-cover"
+                className="object-cover object-top scale-105"
                 priority
+                sizes="(min-width: 1024px) 580px, 100vw"
               />
+              {/* Subtle overlay for visual enhancement */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-transparent to-transparent" />
             </div>
           </div>
         </div>
@@ -178,8 +291,8 @@ export function Hero({
 
           <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200 bg-white px-2">
             {/* edge fades */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
             {/* marquee track */}
             <ul className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
@@ -224,6 +337,124 @@ export function Hero({
           }
         }
       `}</style>
+
+      {/* Booking Modal */}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-lg rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Wrench className="w-5 h-5 text-amber-600" />
+              Book a Service
+            </DialogTitle>
+            <DialogDescription>
+              Share a few details and our team will connect with you shortly.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid gap-4">
+              <div className="grid gap-2">
+                <Label htmlFor="name">Full Name *</Label>
+                <Input
+                  id="name"
+                  placeholder="Enter your full name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
+                />
+              </div>
+
+              <div className="grid gap-2">
+                <Label htmlFor="phone">Contact Number (India) *</Label>
+                <Input
+                  id="phone"
+                  inputMode="tel"
+                  placeholder="+91 98765 43210"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                  className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
+                />
+                <p className="text-xs text-slate-500">
+                  Format: +91 XXXXX XXXXX or 10-digit mobile starting 6–9
+                </p>
+              </div>
+
+              <div className="grid gap-2">
+                <Label>Request Type *</Label>
+                <Select value={serviceType} onValueChange={setServiceType}>
+                  <SelectTrigger className="border-slate-300 focus:border-amber-500 focus:ring-amber-500">
+                    <SelectValue placeholder="Select request type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="BOOK_SERVICE">Book a Service</SelectItem>
+                    <SelectItem value="AMC_PARTNER">Become an AMC Partner</SelectItem>
+                    <SelectItem value="CONSULTATION">Consultation</SelectItem>
+                    <SelectItem value="REPAIR_MAINTENANCE">Repair &amp; Maintenance</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="grid gap-2">
+                <Label htmlFor="message">Additional Details (Optional)</Label>
+                <Textarea
+                  id="message"
+                  placeholder="Tell us about your appliance issue, preferred time, or any other details..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  rows={4}
+                  className="border-slate-300 focus:border-amber-500 focus:ring-amber-500 resize-none"
+                />
+              </div>
+            </div>
+
+            {status && (
+              <div
+                className={`rounded-lg px-4 py-3 text-sm border ${
+                  status.ok 
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200' 
+                    : 'bg-red-50 text-red-800 border-red-200'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  {status.ok ? (
+                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  ) : (
+                    <div className="w-4 h-4 rounded-full bg-red-600 text-white text-xs flex items-center justify-center">!</div>
+                  )}
+                  {status.text}
+                </div>
+              </div>
+            )}
+
+            <DialogFooter className="gap-3">
+              <Button 
+                type="button" 
+                variant="outline" 
+                onClick={() => setOpen(false)}
+                className="border-slate-300"
+              >
+                Cancel
+              </Button>
+              <Button 
+                type="submit" 
+                disabled={submitting} 
+                className="bg-amber-500 hover:bg-amber-600 text-black font-medium"
+              >
+                {submitting ? (
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                    Submitting...
+                  </div>
+                ) : (
+                  <>Submit Request</>
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </section>
   )
 }

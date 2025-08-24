@@ -15,6 +15,22 @@ const galleryItems = [
     description: 'Professional residential kitchen appliance maintenance and repair services.',
     location: 'Mumbai, Maharashtra'
   },
+  {
+    src: '/images/fixyimage1.jpg',
+    category: 'residential',
+    hint: 'home appliance repair',
+    title: 'General Home Appliance Repair',
+    description: 'Expert repair services for various home appliances.',
+    location: 'Delhi, NCR'
+  },
+  {
+    src: '/images/fix17.png',
+    category: 'residential',
+    hint: 'appliance service',
+    title: 'Appliance Service Check',
+    description: 'Routine maintenance and service checks for household appliances.',
+    location: 'Bangalore, Karnataka'
+  },
   { 
     src: '/images/fix4.jpg', 
     category: 'commercial', 
@@ -39,6 +55,22 @@ const galleryItems = [
     description: 'Heavy-duty industrial machinery maintenance and troubleshooting.',
     location: 'Chennai, Tamil Nadu'
   },
+  {
+    src: '/images/fix8.jpg',
+    category: 'commercial',
+    hint: 'industrial repair',
+    title: 'Industrial System Repair',
+    description: 'Complex repairs for industrial systems and machinery.',
+    location: 'Pune, Maharashtra'
+  },
+  {
+    src: '/images/fix9.jpg',
+    category: 'commercial',
+    hint: 'facility maintenance',
+    title: 'Commercial Facility Maintenance',
+    description: 'Comprehensive maintenance services for commercial facilities.',
+    location: 'Hyderabad, Telangana'
+  },
   { 
     src: '/images/fix12.jpg', 
     category: 'residential', 
@@ -62,6 +94,22 @@ const galleryItems = [
     title: 'Refrigeration Service',
     description: 'Expert refrigerator and freezer repair with genuine parts guarantee.',
     location: 'Kolkata, West Bengal'
+  },
+  {
+    src: '/images/fix5.jpg',
+    category: 'residential',
+    hint: 'electronic repair',
+    title: 'Electronic Device Repair',
+    description: 'Repair services for various household electronic devices.',
+    location: 'Chennai, Tamil Nadu'
+  },
+  {
+    src: '/images/fix6.jpg',
+    category: 'commercial',
+    hint: 'office equipment',
+    title: 'Office Equipment Service',
+    description: 'Maintenance and repair of office machinery and equipment.',
+    location: 'Mumbai, Maharashtra'
   },
   { 
     src: '/images/fix2.jpg', 

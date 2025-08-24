@@ -17,7 +17,8 @@ export function Contact() {
     email: '',
     phone: '',
     service: '',
-    message: ''
+ message: '',
+    location: '' // Added location field
   });
 
   const handleSubmit = async (e: { preventDefault: () => void; }) => {
@@ -39,7 +40,8 @@ export function Contact() {
               <p><strong>Name:</strong> ${formData.name}</p>
               <p><strong>Email:</strong> ${formData.email}</p>
               <p><strong>Phone:</strong> ${formData.phone}</p>
-              <p><strong>Service Needed:</strong> ${formData.service || 'Not specified'}</p>
+ <p><strong>Location:</strong> ${formData.location || 'Not specified'}</p> {/* Added location to email */}
+ <p><strong>Service Needed:</strong> ${formData.service || 'Not specified'}</p>
               
               <h2 style="color: #333; margin-top: 30px;">Problem Description</h2>
               <div style="background: white; padding: 15px; border-left: 4px solid #667eea; margin: 10px 0;">
@@ -67,7 +69,8 @@ export function Contact() {
         email: '',
         phone: '',
         service: '',
-        message: ''
+ message: '',
+        location: '' // Clear location field
       });
       
       setTimeout(() => setIsSubmitted(false), 4000);
@@ -90,9 +93,9 @@ export function Contact() {
     {
       icon: Phone,
       title: "24/7 Emergency Line",
-      content: "9311051081",
-      href: "tel:9311051081",
-      description: "Immediate response guaranteed",
+      content: "9311322323",
+      href: "tel:9311322323",
+      description: "Immediate response guaranteed*",
       gradient: "from-red-500 to-orange-500"
     },
     {
@@ -268,7 +271,7 @@ export function Contact() {
                     </p>
                     <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
                       <p className="text-blue-800 font-medium">
-                        Emergency? Call <a href="tel:9311051081" className="font-semibold hover:underline">9311051081</a> now
+                        Emergency? Call <a href="tel:9311322323" className="font-semibold hover:underline">9311322323</a> now
                       </p>
                     </div>
                   </div>
@@ -332,6 +335,20 @@ export function Contact() {
                         </select>
                       </div>
                     </div>
+
+                    {/* New Location Field */}
+                    <div className="space-y-2">
+                      <Label htmlFor="location" className="text-gray-700 font-medium">Your Location *</Label>
+                      <Input
+                        id="location"
+                        name="location"
+                        value={formData.location}
+                        onChange={handleInputChange}
+                        placeholder="e.g., City, State, or Locality"
+                        className="border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                        required
+                      />
+                    </div>
                     
                     <div className="space-y-2">
                       <Label htmlFor="message" className="text-gray-700 font-medium">Problem Description</Label>
@@ -370,7 +387,7 @@ export function Contact() {
                 <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
                   <p className="text-sm text-blue-800 text-center">
                     <strong>Emergency?</strong> Call us directly at{' '}
-                    <a href="tel:9311051081" className="font-semibold hover:underline">9311051081</a>
+                    <a href="tel:9311322323" className="font-semibold hover:underline">9311322323</a>
                   </p>
                 </div>
               </CardContent>

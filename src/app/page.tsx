@@ -5,7 +5,7 @@ import { Testimonials } from '@/components/sections/Testimonials';
 import { Contact } from '@/components/sections/Contact';
 import { HowItWorks } from '@/components/sections/HowItWorks';
 import { About } from '@/components/sections/About';
-
+import DebugResend from '@/components/DebugResend'
 export default function Home() {
   return (
     <>
@@ -16,6 +16,7 @@ export default function Home() {
       <Gallery />
       <Testimonials />
       <Contact />
+      {process.env.NODE_ENV === 'development' && <DebugResend />}
     </>
   );
 }

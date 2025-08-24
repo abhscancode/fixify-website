@@ -12,6 +12,9 @@ import {
   Shield,
   Clock,
   CheckCircle2,
+  Camera,
+  Wifi,
+  ScrollText,
 } from 'lucide-react';
 
 // Service list
@@ -58,6 +61,29 @@ const services = [
       'Installation, servicing, repairs for storage and instant heaters with strict safety and earthing checks.',
     features: ['Thermostat & element', 'Leak fix & descaling', 'Mounting & pipes'],
   },
+  {
+    icon: <Camera className="h-8 w-8 text-amber-600" />,
+    title: 'CCTV Services',
+    description:
+      'Installation, repair, and maintenance of CCTV systems for homes and businesses, ensuring enhanced security.',
+    features: ['Camera installation', 'DVR/NVR setup', 'Troubleshooting & repair'],
+  },
+  {
+    icon: <Wifi className="h-8 w-8 text-amber-600" />,
+    title: 'Networking Services',
+    description:
+      'Setting up and maintaining wired and wireless networks for seamless connectivity and data transfer.',
+    features: ['Router/modem setup', 'Network cabling', 'Wi-Fi optimization'],
+  },
+  {
+    icon: <ScrollText className="h-8 w-8 text-amber-600" />,
+    title: 'BGV & Compliances',
+    description:
+      'Background verification and compliance services to ensure trust and adherence to regulations.',
+    features: ['Background checks', 'Document verification', 'Compliance audits'],
+  },
+
+
 ];
 
 type SolutionsProps = {
@@ -114,6 +140,7 @@ export function Solutions({
           <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
             People-first technicians with transparent pricing and genuine parts — supported by smart tools for quicker scheduling and clear updates.
           </p>
+          <p className="text-lg text-amber-600 font-semibold mt-4">* Same Day Services Available</p>
         </div>
 
         {/* Services grid */}
@@ -157,12 +184,10 @@ export function Solutions({
 
         {/* Stats */}
         <div className="mt-24">
+           {/* "Diversified Revenue Streams" text is not explicitly present, so I'll add a placeholder comment here */}
+           {/* Diversified Revenue Streams */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Stat
-              icon={<Shield className="w-5 h-5 text-amber-600" />}
-              label="Warranty on Service"
-              value={stats.warranty ?? 'Warranty'}
-            />
+
             <Stat
               icon={<MapPin className="w-5 h-5 text-amber-600" />}
               label="Cities Covered"
@@ -172,6 +197,11 @@ export function Solutions({
               icon={<Clock className="w-5 h-5 text-amber-600" />}
               label="Response Window"
               value={stats.responseWindow ?? 'Same-day'}
+            />
+            <Stat
+              icon={<Shield className="w-5 h-5 text-amber-600" />}
+              label="Warranty on Service"
+              value={stats.warranty ?? 'Warranty'}
             />
             <Stat
               icon={<Wrench className="w-5 h-5 text-amber-600" />}
