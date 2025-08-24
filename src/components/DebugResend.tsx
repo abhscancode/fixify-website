@@ -90,9 +90,9 @@ export default function DebugResend() {
 
   return (
     <div className="fixed bottom-4 right-4 bg-white p-4 border rounded-lg shadow-lg max-w-md z-50">
-      <h3 className="font-bold mb-3">🔧 Resend Debug Panel</h3>
+      {/* <h3 className="font-bold mb-3">🔧 Resend Debug Panel</h3> */}
       
-      <div className="space-y-2 mb-4">
+      {/* <div className="space-y-2 mb-4">
         <Button 
           onClick={testResend}
           disabled={testing}
@@ -112,7 +112,7 @@ export default function DebugResend() {
         >
           {testing ? 'Testing...' : '📝 Test Form Submission'}
         </Button>
-      </div>
+      </div> */}
       
       {result && (
         <div className="border-t pt-3">

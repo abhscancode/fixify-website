@@ -15,8 +15,8 @@ import {
   Clock,
   Brain,
   DollarSign,
+  CheckCircle2,
 } from 'lucide-react';
-import Image from 'next/image';
 
 const marketStats = [
   {
@@ -229,7 +229,7 @@ export function About() {
           </div>
         </div>
 
-        {/* Success Story with Image */}
+        {/* Impact Snapshot (replaces image block) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center animate-in slide-in-from-bottom-4 duration-700 delay-300">
           <div>
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-amber-100/80 ring-1 ring-amber-300/60 shadow-sm mb-6">
@@ -255,23 +255,54 @@ export function About() {
             </div>
           </div>
 
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-amber-100 rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
-            <div className="relative bg-white rounded-xl p-2 shadow-[0_10px_30px_rgba(0,0,0,0.06)] ring-1 ring-slate-200">
-              <Image
-                src="/images/fix7.jpg"
-                alt="Fixify service operations"
-                width={600}
-                height={400}
-                className="rounded-lg object-cover shadow-lg group-hover:scale-[1.02] transition-transform duration-500"
-              />
-
-              <div className="absolute -top-3 -left-3 bg-white ring-1 ring-amber-200 text-amber-800 px-4 py-2 rounded-lg shadow-sm">
-                <div className="text-sm font-semibold">Industry Leader</div>
+          {/* KPI Panel instead of image */}
+          <div className="relative">
+            <div className="absolute -inset-4 rounded-2xl blur-xl opacity-30 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400" />
+            <div className="relative rounded-2xl bg-white ring-1 ring-slate-200 p-6 lg:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.06)]">
+              <div className="mb-6">
+                <h4 className="text-xl font-extrabold text-slate-900">Operational Excellence Snapshot</h4>
+                <p className="text-sm text-slate-700">Live KPIs from aggregated service operations</p>
               </div>
 
-              <div className="absolute -bottom-3 -right-3 bg-amber-600 text-black px-4 py-2 rounded-lg shadow-sm">
-                <div className="text-sm font-semibold">Nationwide Coverage</div>
+              <div className="grid grid-cols-2 gap-4">
+                <Kpi
+                  icon={<Shield className="w-4 h-4" />}
+                  label="SLA Compliance"
+                  value="98%"
+                  hint="On-time arrivals"
+                />
+                <Kpi
+                  icon={<Zap className="w-4 h-4" />}
+                  label="First-Visit Fix"
+                  value="92%"
+                  hint="Resolved in 1 trip"
+                />
+                <Kpi
+                  icon={<Clock className="w-4 h-4" />}
+                  label="Avg. Response"
+                  value="45 min"
+                  hint="Metro cities"
+                />
+                <Kpi
+                  icon={<MapPin className="w-4 h-4" />}
+                  label="Serviceable PINs"
+                  value="15K+"
+                  hint="Urban + rural"
+                />
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+                {[
+                  'ISO-aligned SOPs & QA audits',
+                  'Background-verified technicians',
+                  'Real-time job tracking & proof-of-work',
+                  'Parts authenticity & warranty flow',
+                ].map((line) => (
+                  <div key={line} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5" />
+                    <span className="text-sm text-slate-800">{line}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -284,7 +315,7 @@ export function About() {
               <Target className="w-4 h-4 text-amber-700 mr-2" />
               <span className="text-sm font-medium text-slate-800">Competitive Edge</span>
             </div>
-            <h3 className="font-headline text-3xl font-extrabold text-slate-900 mb-6">
+            <h3 className="font-headline text-3l font-extrabold text-slate-900 mb-6">
               Why We&apos;re Leading
               <span className="block text-amber-700">the Market</span>
             </h3>
@@ -352,6 +383,29 @@ function Bullet({ children }: { children: React.ReactNode }) {
     <div className="flex items-center gap-3">
       <div className="w-2 h-2 rounded-full bg-amber-700" />
       <span className="text-slate-800">{children}</span>
+    </div>
+  );
+}
+
+function Kpi({
+  icon,
+  label,
+  value,
+  hint,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  hint?: string;
+}) {
+  return (
+    <div className="rounded-xl p-4 ring-1 ring-slate-200 bg-white">
+      <div className="flex items-center gap-2 text-black ring-1 ring-amber-200 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400 w-8 h-8 rounded-md justify-center">
+        {icon}
+      </div>
+      <div className="mt-3 text-sm text-slate-600">{label}</div>
+      <div className="text-2xl font-extrabold text-slate-900">{value}</div>
+      {hint && <div className="text-xs text-slate-500 mt-0.5">{hint}</div>}
     </div>
   );
 }

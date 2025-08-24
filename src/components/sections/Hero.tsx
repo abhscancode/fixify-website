@@ -5,7 +5,6 @@ import { ArrowRight, MapPin, Wrench, Building2, ShieldCheck } from 'lucide-react
 import { Button } from '@/components/ui/button'
 import { useMemo, useState } from 'react'
 
-// shadcn/ui bits (adjust paths if your setup differs)
 import {
   Dialog,
   DialogContent,
@@ -36,6 +35,13 @@ export type HeroProps = {
   locations?: string[]
 }
 
+const CATEGORIES = [
+  { value: 'HOME_APPLIANCES', label: 'Book a service for Home Appliances' },
+  { value: 'CCTV',            label: 'Book a service for CCTV' },
+  { value: 'NETWORKING',      label: 'Book a service for Networking' },
+  { value: 'AMC_PLAN',        label: 'Enquiry about AMC Plan' },
+] as const
+
 export function Hero({
   stats = { servicesCompleted: 12745, citiesCovered: 38, technicians: 220, years: 7 },
   services = [
@@ -47,15 +53,7 @@ export function Hero({
     'Geyser/Water Heater',
   ],
   locations = [
-    'Delhi NCR',
-    'Gurugram',
-    'Noida',
-    'Ghaziabad',
-    'Faridabad',
-    'Jaipur',
-    'Lucknow',
-    'Chandigarh',
-    'Dehradun',
+    'Delhi NCR','Gurugram','Noida','Ghaziabad','Faridabad','Jaipur','Lucknow','Chandigarh','Dehradun',
   ],
 }: HeroProps) {
   const formattedCount = (n?: number) =>
@@ -72,17 +70,16 @@ export function Hero({
     []
   )
 
-  // Modal + form state
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
-  const [serviceType, setServiceType] = useState<string>('')
+  const [serviceType, setServiceType] = useState<string>('') // one of CATEGORIES values
+  const [address, setAddress] = useState('')
   const [message, setMessage] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null)
 
   const validateINPhone = (v: string) => {
-    // allows: 10 digits starting 6-9, optionally prefixed with +91 / 0 / spaces/hyphens
     const cleaned = v.replace(/\s|-/g, '')
     return /^(\+?91)?0?[6-9]\d{9}$/.test(cleaned)
   }
@@ -91,18 +88,10 @@ export function Hero({
     e.preventDefault()
     setStatus(null)
 
-    if (!name.trim()) {
-      setStatus({ ok: false, text: 'Please enter your name.' })
-      return
-    }
-    if (!validateINPhone(phone)) {
-      setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' })
-      return
-    }
-    if (!serviceType) {
-      setStatus({ ok: false, text: 'Please select a request type.' })
-      return
-    }
+    if (!name.trim()) return setStatus({ ok: false, text: 'Please enter your name.' })
+    if (!validateINPhone(phone)) return setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' })
+    if (!serviceType) return setStatus({ ok: false, text: 'Please select a service category.' })
+    if (!address.trim()) return setStatus({ ok: false, text: 'Please provide your address or location.' })
 
     setSubmitting(true)
     try {
@@ -110,51 +99,24 @@ export function Hero({
         name: name.trim(),
         phone: phone.trim(),
         serviceType,
+        address: address.trim(),
         message: message?.trim() || undefined,
         source: 'hero_modal',
       }
 
-      console.log('Sending request:', requestBody) // Debug log
-
-      // Test with the test endpoint first
-      const res = await fetch('/api/test', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(requestBody),
       })
 
-      console.log('Response status:', res.status) // Debug log
-      
-      let data
-      try {
-        data = await res.json()
-        console.log('Response data:', data) // Debug log
-      } catch (parseErr) {
-        console.error('Failed to parse response JSON:', parseErr)
-        throw new Error('Invalid server response')
-      }
-      
-      if (!res.ok) {
-        throw new Error(data?.error || `Server error: ${res.status}`)
-      }
-      
+      const data = await res.json().catch(() => null)
+      if (!res.ok) throw new Error(data?.error || `Server error: ${res.status}`)
+
       setStatus({ ok: true, text: 'Thank you! Your request has been submitted successfully. We will contact you soon.' })
-      // Clear fields after successful submission
-      setName('')
-      setPhone('')
-      setServiceType('')
-      setMessage('')
-      
-      // Auto close modal after 3 seconds
-      setTimeout(() => {
-        setOpen(false)
-        setStatus(null)
-      }, 3000)
+      setName(''); setPhone(''); setServiceType(''); setAddress(''); setMessage('')
+      setTimeout(() => { setOpen(false); setStatus(null) }, 3000)
     } catch (err) {
-      console.error('Submission error:', err)
       setStatus({ ok: false, text: err instanceof Error ? err.message : 'Submission failed. Please try again.' })
     } finally {
       setSubmitting(false)
@@ -163,10 +125,9 @@ export function Hero({
 
   return (
     <section id="hero" className="relative min-h-screen overflow-hidden">
-      {/* Background: white with a very light warm yellow wash + soft shapes */}
+      {/* Background */}
       <div className="absolute inset-0 -z-10 bg-white" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(65%_65%_at_85%_45%,rgba(255,235,150,0.35),transparent_60%),radial-gradient(50%_50%_at_15%_80%,rgba(255,245,200,0.5),transparent_50%)]" />
-      {/* faint line waves like the reference */}
       <div
         className="pointer-events-none absolute -z-10 inset-0 opacity-[0.18]"
         style={{
@@ -186,7 +147,7 @@ export function Hero({
 
       <div className="container relative mx-auto px-4 pt-10 pb-20 md:pt-16 md:pb-28">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          {/* Left: copy */}
+          {/* Left */}
           <div className="text-center lg:text-left space-y-7">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100/80 ring-1 ring-amber-300/60">
               <ShieldCheck className="w-4 h-4 text-amber-700" />
@@ -227,7 +188,7 @@ export function Hero({
               <Stat label="Years Experience" value={formattedCount(stats.years)} />
             </div>
 
-            {/* CTA row */}
+            {/* CTA */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
               <Button
                 size="lg"
@@ -245,19 +206,17 @@ export function Hero({
             </div>
           </div>
 
-          {/* Right: image with proper aspect ratio */}
+          {/* Right: image — show full image (no cropping) */}
           <div className="relative hidden lg:block">
-            <div className="relative w-full max-w-[580px] mx-auto h-[435px] rounded-3xl bg-white ring-1 ring-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.06)] overflow-hidden">
+            <div className="relative w-full max-w-[620px] mx-auto h-[520px] rounded-3xl bg-white ring-1 ring-slate-200 shadow-[0_10px_30px_rgba(0,0,0,0.06)] overflow-hidden">
               <Image
                 src="/images/fix33.jpeg"
                 alt="Expert technician providing professional appliance repair service"
                 fill
-                className="object-cover object-top scale-105"
+                className="object-contain object-center"  // show complete image
                 priority
-                sizes="(min-width: 1024px) 580px, 100vw"
+                sizes="(min-width: 1024px) 620px, 100vw"
               />
-              {/* Subtle overlay for visual enhancement */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-transparent to-transparent" />
             </div>
           </div>
         </div>
@@ -290,11 +249,8 @@ export function Hero({
           </div>
 
           <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200 bg-white px-2">
-            {/* edge fades */}
             <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
             <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
-
-            {/* marquee track */}
             <ul className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
               {[...logos, ...logos].map((l, i) => (
                 <li key={`${l.alt}-${i}`} className="shrink-0">
@@ -311,30 +267,20 @@ export function Hero({
         </div>
       </div>
 
-      {/* keyframes for marquee */}
+      {/* keyframes */}
       <style jsx>{`
         @keyframes marquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
         }
       `}</style>
       <style jsx>{`
         @keyframes logos-marquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .logos-track {
-            animation-play-state: paused !important;
-          }
+          .logos-track { animation-play-state: paused !important; }
         }
       `}</style>
 
@@ -382,25 +328,39 @@ export function Hero({
               </div>
 
               <div className="grid gap-2">
-                <Label>Request Type *</Label>
+                <Label>Service Category *</Label>
                 <Select value={serviceType} onValueChange={setServiceType}>
                   <SelectTrigger className="border-slate-300 focus:border-amber-500 focus:ring-amber-500">
-                    <SelectValue placeholder="Select request type" />
+                    <SelectValue placeholder="Select service category" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="BOOK_SERVICE">Book a Service</SelectItem>
-                    <SelectItem value="AMC_PARTNER">Become an AMC Partner</SelectItem>
-                    <SelectItem value="CONSULTATION">Consultation</SelectItem>
-                    <SelectItem value="REPAIR_MAINTENANCE">Repair &amp; Maintenance</SelectItem>
+                    {CATEGORIES.map((c) => (
+                      <SelectItem key={c.value} value={c.value}>
+                        {c.label}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
+              </div>
+
+              <div className="grid gap-2">
+                <Label htmlFor="address">Address / Location *</Label>
+                <Textarea
+                  id="address"
+                  placeholder="House/Flat, Street, Area, City, Pincode"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  rows={4}
+                  required
+                  className="border-slate-300 focus:border-amber-500 focus:ring-amber-500 resize-none"
+                />
               </div>
 
               <div className="grid gap-2">
                 <Label htmlFor="message">Additional Details (Optional)</Label>
                 <Textarea
                   id="message"
-                  placeholder="Tell us about your appliance issue, preferred time, or any other details..."
+                  placeholder="Describe the issue, preferred time, etc."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   rows={4}
@@ -412,8 +372,8 @@ export function Hero({
             {status && (
               <div
                 className={`rounded-lg px-4 py-3 text-sm border ${
-                  status.ok 
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200' 
+                  status.ok
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                     : 'bg-red-50 text-red-800 border-red-200'
                 }`}
               >

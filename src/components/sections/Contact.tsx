@@ -12,171 +12,158 @@ import { Phone, Mail, MapPin, Clock, Send, CheckCircle, Zap, Shield, Award, User
 export function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     service: '',
- message: '',
-    location: '' // Added location field
+    message: '',
+    location: '',
   });
 
-  const handleSubmit = async (e: { preventDefault: () => void; }) => {
+  const validateINPhone = (v: string) => /^(\+?91)?0?[6-9]\d{9}$/.test(v.replace(/\s|-/g, ''));
+
+  const handleSubmit = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    try {
-      // Create form data for email submission
-      const emailData = {
-        to: 'gautamabhishek188@gmail.com',
-        subject: `New Service Request - ${formData.service || 'General Inquiry'}`,
-        html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; text-align: center;">
-              <h1>New Service Request</h1>
-            </div>
-            <div style="padding: 20px; background: #f9f9f9;">
-              <h2 style="color: #333;">Customer Details</h2>
-              <p><strong>Name:</strong> ${formData.name}</p>
-              <p><strong>Email:</strong> ${formData.email}</p>
-              <p><strong>Phone:</strong> ${formData.phone}</p>
- <p><strong>Location:</strong> ${formData.location || 'Not specified'}</p> {/* Added location to email */}
- <p><strong>Service Needed:</strong> ${formData.service || 'Not specified'}</p>
-              
-              <h2 style="color: #333; margin-top: 30px;">Problem Description</h2>
-              <div style="background: white; padding: 15px; border-left: 4px solid #667eea; margin: 10px 0;">
-                ${formData.message || 'No additional details provided.'}
-              </div>
-              
-              <div style="margin-top: 30px; padding: 15px; background: #e3f2fd; border-radius: 5px;">
-                <p style="margin: 0; color: #1976d2;"><strong>Action Required:</strong> Please contact the customer within 15 minutes for optimal service experience.</p>
-              </div>
-            </div>
-          </div>
-        `
-      };
+    setStatus(null);
 
-      // Here you would typically make an API call to your backend
-      // For now, we'll simulate the submission
-      console.log('Form submitted:', emailData);
-      
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      setIsSubmitted(true);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: '',
- message: '',
-        location: '' // Clear location field
+    if (!formData.name.trim()) {
+      setStatus({ ok: false, text: 'Please enter your name.' });
+      setIsSubmitting(false);
+      return;
+    }
+    if (!validateINPhone(formData.phone)) {
+      setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' });
+      setIsSubmitting(false);
+      return;
+    }
+    if (!formData.location.trim()) {
+      setStatus({ ok: false, text: 'Please provide your location.' });
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim() || undefined, // optional
+          serviceType: formData.service || 'Contact Form Enquiry',
+          address: formData.location.trim(),
+          message: formData.message?.trim() || undefined,
+          source: 'contact_section',
+        }),
       });
-      
+
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.error || `Server error: ${res.status}`);
+
+      setIsSubmitted(true);
+      setStatus({ ok: true, text: 'Thanks! We’ll reply in ~15 min.' });
+      setFormData({ name: '', email: '', phone: '', service: '', message: '', location: '' });
       setTimeout(() => setIsSubmitted(false), 4000);
     } catch (error) {
-      console.error('Submission error:', error);
-      // Handle error - you might want to show an error message
+      setStatus({ ok: false, text: error instanceof Error ? error.message : 'Submission failed. Please try again.' });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleInputChange = (e: { target: { name: any; value: any; }; }) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const handleInputChange = (e: { target: { name: string; value: string } }) => {
+    setFormData((p) => ({ ...p, [e.target.name]: e.target.value }));
   };
 
   const contactInfo = [
     {
       icon: Phone,
-      title: "24/7 Emergency Line",
-      content: "9311322323",
-      href: "tel:9311322323",
-      description: "Immediate response guaranteed*",
-      gradient: "from-red-500 to-orange-500"
+      title: '24/7 Helpline',
+      content: '9311322323',
+      href: 'tel:9311322323',
+      description: 'Immediate response',
     },
     {
       icon: Mail,
-      title: "Email Support",
-      content: "fixifyservices007@gmail.com",
-      href: "mailto:fixifyservices007@gmail.com",
-      description: "Response within 1 hour",
-      gradient: "from-blue-500 to-cyan-500"
+      title: 'Email Support',
+      content: 'fixifyservices007@gmail.com',
+      href: 'mailto:fixifyservices007@gmail.com',
+      description: 'Replies within 1 hour',
     },
     {
       icon: MapPin,
-      title: "Service Coverage",
-      content: "Pan-India Service",
-      href: "#",
-      description: "500+ cities covered",
-      gradient: "from-green-500 to-emerald-500"
+      title: 'Service Coverage',
+      content: 'Pan-India Service',
+      href: '#',
+      description: '500+ cities',
     },
     {
       icon: Clock,
-      title: "Availability",
-      content: "365 Days Active",
-      href: "#",
-      description: "Including holidays",
-      gradient: "from-purple-500 to-pink-500"
-    }
+      title: 'Availability',
+      content: '365 Days Active',
+      href: '#',
+      description: 'Including holidays',
+    },
   ];
 
   const services = [
-    "AC Repair & Installation",
-    "Refrigerator Service",
-    "Washing Machine Repair",
-    "Water Heater/Geyser Service",
-    "Microwave Repair",
-    "TV & Electronics",
-    "Dishwasher Service",
-    "Other Home Appliances"
+    'AC Repair & Installation',
+    'Refrigerator Service',
+    'Washing Machine Repair',
+    'Water Heater/Geyser Service',
+    'Microwave Repair',
+    'TV & Electronics',
+    'Dishwasher Service',
+    'Other Home Appliances',
   ];
 
   const trustIndicators = [
-    { icon: Shield, text: "Licensed & Insured Technicians" },
-    { icon: Award, text: "5-Star Rated Service" },
-    { icon: Users, text: "50,000+ Happy Customers" }
+    { icon: Shield, text: 'Licensed & Insured Technicians' },
+    { icon: Award, text: '5-Star Rated Service' },
+    { icon: Users, text: '50,000+ Happy Customers' },
   ];
 
   return (
     <section id="contact" className="relative py-20 sm:py-32 overflow-hidden">
-      {/* Clean Background */}
-      <div className="absolute inset-0 bg-white" />
-      
-      {/* Subtle background elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-blue-100 rounded-full blur-3xl opacity-20 animate-pulse" style={{animationDelay: '2s'}} />
-      </div>
-      
-      {/* Minimal grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,.02)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
+      {/* Match Hero.tsx background */}
+      <div className="absolute inset-0 -z-10 bg-white" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(65%_65%_at_85%_45%,rgba(255,235,150,0.35),transparent_60%),radial-gradient(50%_50%_at_15%_80%,rgba(255,245,200,0.5),transparent_50%)]" />
+      <div
+        className="pointer-events-none absolute -z-10 inset-0 opacity-[0.18]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 20% 15%, rgba(0,0,0,0.08) 1px, transparent 1px), radial-gradient(circle at 80% 70%, rgba(0,0,0,0.06) 1px, transparent 1px)',
+          backgroundSize: '28px 28px, 34px 34px',
+        }}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(245,158,11,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(245,158,11,.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
       <div className="container mx-auto max-w-7xl px-4 relative">
-        {/* Enhanced Header Section */}
+        {/* Header */}
         <div className="mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-6 border border-blue-100 shadow-sm">
-            <Zap className="w-4 h-4" />
-            15-Minute Response Guarantee
+          <div className="inline-flex items-center gap-2 bg-amber-100/80 text-amber-800 px-4 py-2 rounded-full text-sm font-medium mb-6 ring-1 ring-amber-300/60 shadow-sm">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500">
+              <Zap className="w-3.5 h-3.5 text-black/80" />
+            </span>
+            15-min response
           </div>
-          
-          <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-gray-900">
+
+          <h2 className="font-headline text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">
             Expert Help When You Need It
           </h2>
-          
-          <p className="mt-6 text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
-            Join <span className="font-semibold text-blue-600">50,000+ satisfied customers</span> who trust our 
-            certified technicians for reliable appliance solutions across India.
+
+          <p className="mt-6 text-xl text-slate-700 leading-relaxed max-w-3xl mx-auto">
+            Join <span className="font-semibold text-amber-700">50,000+ satisfied customers</span> across India.
           </p>
 
           {/* Trust indicators */}
           <div className="flex flex-wrap justify-center items-center gap-6 mt-8 text-sm">
             {trustIndicators.map((indicator, index) => (
-              <div key={index} className="flex items-center gap-2 text-gray-700">
-                <div className="p-2 bg-blue-600 rounded-lg text-white">
+              <div key={index} className="flex items-center gap-2 text-slate-800">
+                <div className="p-2 rounded-lg text-black ring-1 ring-amber-200 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400">
                   <indicator.icon className="w-4 h-4" />
                 </div>
                 <span className="font-medium">{indicator.text}</span>
@@ -186,23 +173,23 @@ export function Contact() {
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Enhanced Left Column */}
+          {/* Left column */}
           <div className="space-y-8">
-            {/* Professional image */}
+            {/* Image */}
             <div className="relative group">
-              <div className="absolute -inset-4 bg-blue-100 rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
-              <div className="relative bg-white rounded-xl p-2 shadow-xl border border-gray-100">
+              <div className="absolute -inset-4 rounded-2xl blur-xl opacity-30 group-hover:opacity-40 transition-opacity duration-500 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400" />
+              <div className="relative bg-white rounded-xl p-2 shadow-xl ring-1 ring-slate-200">
                 <Image
                   src="/images/fix11.jpg"
                   alt="Professional appliance repair technician at work"
                   width={700}
                   height={500}
-                  className="rounded-lg object-cover shadow-lg w-full h-[300px] lg:h-[400px] group-hover:scale-[1.02] transition-transform duration-500"
+                  className="rounded-lg object-cover w-full h-[300px] lg:h-[400px] group-hover:scale-[1.02] transition-transform duration-500"
                 />
-                <div className="absolute -top-3 -left-3 bg-white border-2 border-blue-100 text-blue-700 px-4 py-2 rounded-lg shadow-lg">
+                <div className="absolute -top-3 -left-3 bg-white ring-1 ring-amber-200 text-slate-900 px-4 py-2 rounded-lg shadow-lg">
                   <div className="text-sm font-semibold">Certified Professionals</div>
                 </div>
-                <div className="absolute -bottom-3 -right-3 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg">
+                <div className="absolute -bottom-3 -right-3 text-black px-4 py-2 rounded-lg shadow-lg ring-1 ring-amber-200 bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500">
                   <div className="text-sm font-semibold">24/7 Available</div>
                 </div>
               </div>
@@ -211,25 +198,28 @@ export function Contact() {
             {/* Contact Info Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {contactInfo.map((info, index) => (
-                <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white/90 backdrop-blur-sm">
+                <Card
+                  key={index}
+                  className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white/90 backdrop-blur-sm ring-1 ring-slate-200"
+                >
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-blue-600 rounded-lg text-white">
+                      <div className="p-3 rounded-lg text-black ring-1 ring-amber-200 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400">
                         <info.icon className="w-5 h-5" />
                       </div>
                       <div className="flex-1">
-                        <p className="font-semibold text-gray-900 mb-1">{info.title}</p>
-                        {info.href !== "#" ? (
-                          <a 
-                            href={info.href} 
-                            className="text-blue-600 hover:text-blue-700 font-medium hover:underline block"
+                        <p className="font-semibold text-slate-900 mb-1">{info.title}</p>
+                        {info.href !== '#' ? (
+                          <a
+                            href={info.href}
+                            className="text-amber-700 hover:text-amber-800 font-medium hover:underline block"
                           >
                             {info.content}
                           </a>
                         ) : (
-                          <p className="text-blue-600 font-medium">{info.content}</p>
+                          <p className="text-amber-700 font-medium">{info.content}</p>
                         )}
-                        <p className="text-sm text-gray-500 mt-1">{info.description}</p>
+                        <p className="text-sm text-slate-600 mt-1">{info.description}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -238,15 +228,15 @@ export function Contact() {
             </div>
 
             {/* Service Guarantee */}
-            <Card className="border-0 shadow-lg bg-blue-50 border border-blue-100">
+            <Card className="border-0 shadow-lg ring-1 ring-amber-200 bg-gradient-to-br from-amber-50 via-amber-50 to-amber-100">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="p-3 bg-blue-600 rounded-lg text-white">
+                  <div className="p-3 rounded-lg text-black ring-1 ring-amber-200 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400">
                     <CheckCircle className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Service Guarantee</h3>
-                    <p className="text-gray-600">30-day warranty • Same-day service • Licensed & Insured</p>
+                    <h3 className="font-semibold text-slate-900 mb-1">Service Guarantee</h3>
+                    <p className="text-slate-700">30-day warranty • Same-day service • Licensed & Insured</p>
                   </div>
                 </div>
               </CardContent>
@@ -255,23 +245,21 @@ export function Contact() {
 
           {/* Contact Form */}
           <div>
-            <Card className="border-0 shadow-xl bg-white/95 backdrop-blur-sm border border-gray-100">
+            <Card className="border-0 shadow-xl bg-white/95 backdrop-blur-sm ring-1 ring-slate-200">
               <CardContent className="p-8">
                 <div className="mb-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Request Service</h3>
-                  <p className="text-gray-600">Fill out the form and we'll get back to you within 15 minutes</p>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-2">Request Service</h3>
+                  <p className="text-slate-700">Fill the form — we’ll reply in ~15 min.</p>
                 </div>
 
                 {isSubmitted ? (
                   <div className="text-center py-12">
-                    <CheckCircle className="w-16 h-16 text-blue-600 mx-auto mb-4" />
-                    <h4 className="text-xl font-semibold text-gray-900 mb-2">Request Submitted!</h4>
-                    <p className="text-gray-600">
-                      Thank you! Our team will contact you within 15 minutes to discuss your service needs.
-                    </p>
-                    <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
-                      <p className="text-blue-800 font-medium">
-                        Emergency? Call <a href="tel:9311322323" className="font-semibold hover:underline">9311322323</a> now
+                    <CheckCircle className="w-16 h-16 text-amber-600 mx-auto mb-4" />
+                    <h4 className="text-xl font-semibold text-slate-900 mb-2">Request Submitted!</h4>
+                    <p className="text-slate-700">Thanks! We’ll reply in ~15 min.</p>
+                    <div className="mt-6 p-4 rounded-lg ring-1 ring-amber-200 bg-gradient-to-br from-amber-50 via-amber-50 to-amber-100">
+                      <p className="text-amber-800 font-medium">
+                        Emergency? Call <a href="tel:9311322323" className="font-semibold hover:underline">9311322323</a>
                       </p>
                     </div>
                   </div>
@@ -279,115 +267,130 @@ export function Contact() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="name" className="text-gray-700 font-medium">Full Name *</Label>
-                        <Input 
-                          id="name" 
+                        <Label htmlFor="name" className="text-slate-800 font-medium">Full Name *</Label>
+                        <Input
+                          id="name"
                           name="name"
                           value={formData.name}
                           onChange={handleInputChange}
-                          placeholder="Enter your full name" 
-                          className="border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                          placeholder="Enter your full name"
+                          className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="email" className="text-gray-700 font-medium">Email Address *</Label>
-                        <Input 
-                          id="email" 
+                        <Label htmlFor="email" className="text-slate-800 font-medium">Email Address *</Label>
+                        <Input
+                          id="email"
                           name="email"
-                          type="email" 
+                          type="email"
                           value={formData.email}
                           onChange={handleInputChange}
-                          placeholder="your@email.com" 
-                          className="border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                          placeholder="your@email.com"
+                          className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
                           required
                         />
                       </div>
                     </div>
-                    
+
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-gray-700 font-medium">Phone Number *</Label>
-                        <Input 
-                          id="phone" 
+                        <Label htmlFor="phone" className="text-slate-800 font-medium">Phone Number *</Label>
+                        <Input
+                          id="phone"
                           name="phone"
-                          type="tel" 
+                          type="tel"
                           value={formData.phone}
                           onChange={handleInputChange}
-                          placeholder="+91 98765 43210" 
-                          className="border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                          placeholder="+91 98765 43210"
+                          className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
                           required
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="service" className="text-gray-700 font-medium">Service Required</Label>
-                        <select 
-                          id="service" 
+                        <Label htmlFor="service" className="text-slate-800 font-medium">Service Required</Label>
+                        <select
+                          id="service"
                           name="service"
                           value={formData.service}
                           onChange={handleInputChange}
-                          className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                          className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white"
                         >
                           <option value="">Select service type</option>
                           {services.map((service, index) => (
-                            <option key={index} value={service}>{service}</option>
+                            <option key={index} value={service}>
+                              {service}
+                            </option>
                           ))}
                         </select>
                       </div>
                     </div>
 
-                    {/* New Location Field */}
                     <div className="space-y-2">
-                      <Label htmlFor="location" className="text-gray-700 font-medium">Your Location *</Label>
+                      <Label htmlFor="location" className="text-slate-800 font-medium">Your Location *</Label>
                       <Input
                         id="location"
                         name="location"
                         value={formData.location}
                         onChange={handleInputChange}
-                        placeholder="e.g., City, State, or Locality"
-                        className="border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                        placeholder="House/Flat, Street, Area, City, Pincode"
+                        className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
                         required
                       />
                     </div>
-                    
+
                     <div className="space-y-2">
-                      <Label htmlFor="message" className="text-gray-700 font-medium">Problem Description</Label>
-                      <Textarea 
-                        id="message" 
+                      <Label htmlFor="message" className="text-slate-800 font-medium">Problem Description</Label>
+                      <Textarea
+                        id="message"
                         name="message"
                         value={formData.message}
                         onChange={handleInputChange}
-                        placeholder="Please describe the issue in detail - what's happening, any error messages, when it started, etc." 
+                        placeholder="Describe the issue, any error codes, when it started, etc."
                         rows={4}
-                        className="border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                        className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
                       />
                     </div>
-                    
-                    <Button 
-                      type="submit" 
-                      size="lg" 
+
+                    {status && (
+                      <div
+                        className={`rounded-lg px-4 py-3 text-sm border ${
+                          status.ok
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            : 'bg-red-50 text-red-800 border-red-200'
+                        }`}
+                      >
+                        {status.text}
+                      </div>
+                    )}
+
+                    <Button
+                      type="submit"
+                      size="lg"
                       disabled={isSubmitting}
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-50"
+                      className="w-full text-black font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-50 bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:via-amber-600 hover:to-amber-700"
                     >
                       {isSubmitting ? (
                         <>
-                          <div className="w-5 h-5 mr-2 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          Submitting Request...
+                          <div className="w-5 h-5 mr-2 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                          Sending...
                         </>
                       ) : (
                         <>
                           <Send className="w-5 h-5 mr-2" />
-                          Send Message & Get Quote
+                          Send Message
                         </>
                       )}
                     </Button>
                   </form>
                 )}
 
-                <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
-                  <p className="text-sm text-blue-800 text-center">
-                    <strong>Emergency?</strong> Call us directly at{' '}
-                    <a href="tel:9311322323" className="font-semibold hover:underline">9311322323</a>
+                <div className="mt-6 p-4 rounded-lg ring-1 ring-amber-200 bg-gradient-to-br from-amber-50 via-amber-50 to-amber-100">
+                  <p className="text-sm text-amber-800 text-center">
+                    <strong>Emergency?</strong> Call{' '}
+                    <a href="tel:9311322323" className="font-semibold hover:underline">
+                      9311322323
+                    </a>
                   </p>
                 </div>
               </CardContent>
@@ -398,3 +401,5 @@ export function Contact() {
     </section>
   );
 }
+
+export default Contact;
