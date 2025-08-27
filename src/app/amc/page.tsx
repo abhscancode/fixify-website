@@ -37,7 +37,7 @@ export default function AmcPage() {
             AMC Rates <span className="text-amber-600">Device-wise</span>
           </h1>
           <p className="mt-3 text-slate-700">
-            WeConnect Care — annual service plans for homes & businesses. Static pricing page (payments not integrated).
+            Fixify Care — annual service plans for homes & businesses. Static pricing page (payments not integrated).
           </p>
 
           {/* quick call strip */}
@@ -71,7 +71,7 @@ export default function AmcPage() {
                       />
                     </div>
                   </div>
-                  <div className="text-sm font-semibold">WeConnect Care</div>
+                  <div className="text-sm font-semibold">Fixify Care</div>
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">ANNUAL SERVICE PLAN</div>
               </div>
