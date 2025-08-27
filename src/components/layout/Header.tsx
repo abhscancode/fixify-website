@@ -120,7 +120,7 @@ export function Header() {
                     >
                       <div className="relative bg-white rounded-lg p-1 shadow-sm">
                         <Image
-                          src="/images/fixify_logo.jpeg"
+                          src="/images/logo_fixifyy.png"
                           alt="Fixify logo"
                           width={40}
                           height={40}
