@@ -26,10 +26,10 @@ import {
 
 export type HeroProps = {
   stats?: {
-    servicesCompleted?: number
+    jobsCompleted?: number
     citiesCovered?: number
-    technicians?: number
-    years?: number
+    enterpriseClients?: number
+    trustedBy?: string
   }
   services?: string[]
   locations?: string[]
@@ -43,7 +43,12 @@ const CATEGORIES = [
 ] as const
 
 export function Hero({
-  stats = { servicesCompleted: 12745, citiesCovered: 38, technicians: 220, years: 7 },
+  stats = { 
+    jobsCompleted: 50000, 
+    citiesCovered: 100, 
+    enterpriseClients: 50, 
+    trustedBy: "Extended Warranty Companies" 
+  },
   services = [
     'AC Repair & Service',
     'Refrigerator Repair',
@@ -56,8 +61,11 @@ export function Hero({
     'Delhi NCR','Gurugram','Noida','Ghaziabad','Faridabad','Jaipur','Lucknow','Chandigarh','Dehradun',
   ],
 }: HeroProps) {
-  const formattedCount = (n?: number) =>
-    (n ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })
+  const formattedCount = (n?: number) => {
+    if (!n) return '0'
+    if (n >= 1000) return `${Math.floor(n / 1000)}K+`
+    return n.toLocaleString('en-IN', { maximumFractionDigits: 0 })
+  }
 
   const logos = useMemo(
     () => [
@@ -166,9 +174,9 @@ export function Hero({
             </p>
 
             {/* Quick service tags */}
-            <ul className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
               {services.map((s) => (
-                <li
+                <div
                   key={s}
                   className="text-sm text-slate-800 bg-amber-50 hover:bg-amber-100 rounded-full px-3 py-1.5 ring-1 ring-amber-300/70 transition"
                 >
@@ -176,33 +184,43 @@ export function Hero({
                     <Wrench className="w-4 h-4 text-amber-700" />
                     {s}
                   </span>
-                </li>
+                </div>
               ))}
-            </ul>
-
-            {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-              <Stat label="Services Done" value={formattedCount(stats.servicesCompleted)} />
-              <Stat label="Cities" value={formattedCount(stats.citiesCovered)} />
-              <Stat label="Technicians" value={formattedCount(stats.technicians)} />
-              <Stat label="Years Experience" value={formattedCount(stats.years)} />
             </div>
 
-            {/* CTA */}
+            {/* Stats - Updated with new values */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <Stat label="Jobs Completed" value={formattedCount(stats.jobsCompleted)} />
+              <Stat label="Cities Covered" value={formattedCount(stats.citiesCovered)} />
+              <Stat label="Enterprise Clients" value={formattedCount(stats.enterpriseClients)} />
+            </div>
+            
+            {/* Additional trust indicator */}
+            <div className="text-center lg:text-left">
+              <p className="text-sm text-slate-600 bg-amber-50/50 rounded-xl px-4 py-3 ring-1 ring-amber-200/50">
+                <span className="font-semibold text-slate-800">Trusted by 50+ enterprise clients</span> including Extended Warranty companies
+              </p>
+            </div>
+
+            {/* CTA - Fixed button alignment and sizing */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
               <Button
                 size="lg"
-                className="bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-xl shadow-sm"
+                className="bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-xl shadow-sm min-w-[180px]"
                 onClick={() => setOpen(true)}
               >
                 Book a Service <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-black px-6 py-3 text-base"
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-amber-500 hover:bg-amber-50 text-amber-700 font-semibold rounded-xl shadow-sm min-w-[180px]"
+                asChild
               >
-                Get a Free Quote
-              </a>
+                <a href="/amc-partner">
+                  Become a Partner <ArrowRight className="ml-2 h-5 w-5" />
+                </a>
+              </Button>
             </div>
           </div>
 
@@ -228,16 +246,16 @@ export function Hero({
             <span className="text-sm uppercase tracking-wide">We serve in</span>
           </div>
           <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200 bg-white">
-            <ul className="flex gap-6 py-3 animate-[marquee_22s_linear_infinite] will-change-transform">
+            <div className="flex gap-6 py-3 animate-[marquee_22s_linear_infinite] will-change-transform">
               {locations.concat(locations).map((c, i) => (
-                <li
+                <div
                   key={`${c}-${i}`}
                   className="text-slate-900 text-sm bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200 whitespace-nowrap"
                 >
                   {c}
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
@@ -251,18 +269,18 @@ export function Hero({
           <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200 bg-white px-2">
             <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
             <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
-            <ul className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
+            <div className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
               {[...logos, ...logos].map((l, i) => (
-                <li key={`${l.alt}-${i}`} className="shrink-0">
+                <div key={`${l.alt}-${i}`} className="shrink-0">
                   <div className="group relative h-16 md:h-20 w-44 md:w-56 flex items-center justify-center">
                     <div className="absolute inset-0 rounded-xl bg-amber-50 ring-1 ring-amber-200 group-hover:bg-amber-100 transition" />
                     <div className="relative h-12 md:h-16 w-36 md:w-44">
                       <Image src={l.src} alt={l.alt} fill className="object-contain" />
                     </div>
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>

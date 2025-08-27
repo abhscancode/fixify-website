@@ -65,7 +65,7 @@ export default function AmcPartnerPage() {
           <Wrench className="w-4 h-4 text-amber-700" />
           <span className="text-xs font-medium text-slate-800">Partner with Fixify</span>
         </div>
-        <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900">Become an AMC Partner</h1>
+        <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900">Become an Partner</h1>
         <p className="mt-2 text-slate-700">Tell us what you specialise in and where you operate. We will get in touch to complete onboarding.</p>
       </header>
 

@@ -13,7 +13,6 @@ const navLinks = [
   { href: '#about', label: 'About Us' },
   { href: '/skills', label: 'Skill Development' },
   { href: '/amc', label: 'AMC' },
-  { href: '/amc-partner', label: 'Become an AMC Partner' },
   { href: '/mission-vision', label: 'Mission & Vision' },
 ];
 
