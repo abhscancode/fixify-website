@@ -74,6 +74,10 @@ export function Hero({
       { src: '/images/brand3.png', alt: 'Brand 3' },
       { src: '/images/brand4.png', alt: 'Brand 4' },
       { src: '/images/brand5.png', alt: 'Brand 5' },
+      { src: '/images/brand6.png', alt: 'Brand 6' },
+      { src: '/images/brand7.png', alt: 'Brand 7' },
+      { src: '/images/brand8.png', alt: 'Brand 8' },
+
     ],
     []
   )
@@ -269,7 +273,7 @@ export function Hero({
           <div className="relative overflow-hidden rounded-xl ring-1 ring-slate-200 bg-white px-2">
             <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
             <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
-            <div className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform">
+            <div className="logos-track flex items-center gap-12 py-5 animate-[logos-marquee_26s_linear_infinite] will-change-transform" style={{ width: `${logos.length * 2 * (224 + 48)}px` }}> {/* 224px is width of each logo div, 48px is gap-12 */}
               {[...logos, ...logos].map((l, i) => (
                 <div key={`${l.alt}-${i}`} className="shrink-0">
                   <div className="group relative h-16 md:h-20 w-44 md:w-56 flex items-center justify-center">

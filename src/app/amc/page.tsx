@@ -1,11 +1,12 @@
 import React from 'react'
-import { Phone, ShieldCheck, Wrench, CheckCircle2, Clock } from 'lucide-react'
+import Image from 'next/image'
+import { Phone, ShieldCheck, CheckCircle2, Clock } from 'lucide-react'
 
 const PLANS = [
-  { devices: 3,  price: 9688 },
-  { devices: 5,  price: 13270 },
-  { devices: 7,  price: 17460 },
-  { devices: 10, price: 24127 },
+  { devices: 1,  price: 4800 },
+  { devices: 2,  price: 9600 },
+  { devices: 3,  price: 12500 },
+  { devices: 5, price: 20000 },
 ]
 
 const CONTACT_NUMBER = '+91 9311322323'
@@ -60,7 +61,15 @@ export default function AmcPage() {
               <div className="px-6 pt-6">
                 <div className="flex items-center gap-2 text-slate-800">
                   <div className="p-2 rounded-lg text-black ring-1 ring-amber-300 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400">
-                    <Wrench className="w-4 h-4" />
+                    <div className="relative w-4 h-4">
+                      <Image
+                        src="/images/logo_fixifyy.png"
+                        alt="Fixify logo"
+                        width={16}
+                        height={16}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
                   </div>
                   <div className="text-sm font-semibold">WeConnect Care</div>
                 </div>
@@ -99,7 +108,7 @@ export default function AmcPage() {
         {/* What's included */}
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="col-span-1 lg:col-span-2 rounded-3xl bg-white ring-1 ring-slate-200 p-6 md:p-8 shadow-sm">
-            <h2 className="text-xl md:text-2xl font-bold text-slate-900">What’s included</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-slate-900">What's included</h2>
             <ul className="mt-4 space-y-3 text-slate-700">
               {[
                 '2 preventive maintenance visits per year',

@@ -70,9 +70,9 @@ export function Header() {
 
           {/* Desktop CTA & Contact Number */}
           <div className="hidden md:flex items-center gap-4">
-            <div className="flex items-center gap-2 text-slate-700">
-              <Phone className="w-4 h-4 text-amber-500" />
-              <span className="text-sm font-medium">9311322323</span>
+            <div className="flex items-center gap-2 text-slate-700 group cursor-pointer">
+              <Phone className="w-4 h-4 text-amber-500 transition-transform duration-300 group-hover:scale-110 group-hover:animate-pulse" />
+              <span className="text-sm font-bold transition-transform duration-300 group-hover:scale-105">9311322323</span>
             </div>
             <Button
               variant="ghost"
@@ -159,10 +159,10 @@ export function Header() {
                   </nav>
 
                   {/* Mobile Contact Number Display */}
-                  <div className="px-4 py-3 bg-gray-50/50 rounded-xl mx-4 mb-4">
+                  <div className="px-4 py-3 bg-gray-50/50 rounded-xl mx-4 mb-4 group cursor-pointer hover:bg-gray-100/50 transition-colors duration-300">
                     <div className="flex items-center gap-2 text-slate-700">
-                      <Phone className="w-4 h-4 text-amber-500" />
-                      <span className="text-sm font-medium">Contact: 9311322323</span>
+                      <Phone className="w-4 h-4 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
+                      <span className="text-sm font-bold transition-transform duration-300 group-hover:scale-105">Contact: 9311322323</span>
                     </div>
                   </div>
 
@@ -171,11 +171,11 @@ export function Header() {
                     <Button
                       variant="outline"
                       asChild
-                      className="w-full justify-start border-slate-300 text-slate-900 hover:text-black hover:bg-gray-50/80 hover:border-slate-400 transition-all duration-300 py-3"
+                      className="w-full justify-start border-slate-300 text-slate-900 hover:text-black hover:bg-gray-50/80 hover:border-slate-400 transition-all duration-300 py-3 group"
                     >
                       <a href="tel:+919311322323" className="flex items-center" onClick={() => setIsMenuOpen(false)}>
-                        <Phone className="w-4 h-4 mr-3" />
-                        Call Now: +91 9311322323
+                        <Phone className="w-4 h-4 mr-3 transition-transform duration-300 group-hover:scale-110" />
+                        <span className="font-bold transition-transform duration-300 group-hover:scale-105">Call Now: +91 9311322323</span>
                       </a>
                     </Button>
                   </div>
