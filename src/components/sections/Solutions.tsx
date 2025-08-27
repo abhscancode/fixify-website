@@ -88,23 +88,32 @@ const services = [
 
 type SolutionsProps = {
   stats?: {
-    servicesCompleted?: number;
+    servicesCompleted?: number | string;
     cities?: number;
     responseWindow?: string;
     warranty?: string;
   };
 };
 
+
 export function Solutions({
   stats = {
-    servicesCompleted: 12745,
-    cities: 38,
+    servicesCompleted: '50k+',
+    cities: 100,
     responseWindow: 'Same-day service',
     warranty: '30–90 days warranty',
   },
 }: SolutionsProps) {
-  const format = (n?: number) =>
-    (n ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+  const format = (n?: number | string) => {
+    if (typeof n === 'string' && n.endsWith('k+')) {
+      const num = parseFloat(n) * 1000;
+ return num.toLocaleString('en-IN', { maximumFractionDigits: 0 }) + '+';
+    }
+    if (typeof n === 'number') {
+ return n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+    }
+    return String(n ?? '');
+  };
 
   return (
     <section id="solutions" className="relative py-24 overflow-hidden">
@@ -223,7 +232,7 @@ function Stat({
   icon: JSX.Element;
   label: string;
   value: string | number;
-}) {
+}) { // Added string to the type of value
   return (
     <div className="rounded-2xl bg-white ring-1 ring-slate-200 p-6 text-center text-slate-900 shadow-sm">
       <div className="mx-auto mb-2 inline-flex items-center justify-center rounded-lg bg-amber-100 text-amber-700 ring-1 ring-amber-200 w-10 h-10">
