@@ -223,19 +223,15 @@ const MissionVisionPage: React.FC = () => {
 
                   <div className="space-y-6 text-gray-700 leading-relaxed">
                     <p>
-                      Avneesh Chaudhary is the visionary founder and CEO of Fixify, bringing over a decade 
-                      of experience in technology and service innovation to the appliance repair industry.
+                      Before founding Fixify, Avneesh gained valuable experience working with leading multinationals such as Tech Mahindra, Times of India, Airtel, Reliance, and Mymobiforce. During this time, he honed his expertise across Sales, Accounts, Management, and Operations before embarking on his journey as a serial entrepreneur.
                     </p>
                     
                     <p>
-                      With a strong background in software engineering and a passion for solving real-world 
-                      problems, Avneesh identified the need for reliable, technology-driven appliance care 
-                      solutions in India's rapidly growing urban landscape.
+                      Beyond business, Avneesh is passionate about traveling, exploring diverse cuisines, and taking long walks by the beach. Professionally, he takes on one of the most challenging responsibilities—managing a vast network of freelancers and vendors across the country.
                     </p>
                     
                     <p>
-                      Under his leadership, Fixify has grown from a startup idea to India's most trusted 
-                      appliance service platform, serving over 50,000 satisfied customers across 500+ cities.
+                      His mission goes beyond business growth; he actively contributes to nation-building by skilling and reskilling underprivileged candidates, creating job opportunities, and nurturing them into entrepreneurs. With his vision and leadership, he ensures that only the most capable and dedicated professionals become part of Fixify's trusted field workforce.
                     </p>
 
                     <div className="pt-4">
