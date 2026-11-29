@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     const { name, phone, email, serviceType, message, source, address } = body || {}
 
     if (!name?.trim()) return Response.json({ ok: false, error: 'Name is required' }, { status: 400 })
-    if (!phone?.trim()) return Response.json({ ok: false, error: 'Phone is required' }, { status: 400 })
+    if (!phone?.trim() && !email?.trim()) return Response.json({ ok: false, error: 'Phone or email is required' }, { status: 400 })
     if (!serviceType)   return Response.json({ ok: false, error: 'Service type is required' }, { status: 400 })
 
     const niceService = humanizeServiceType(serviceType)
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
         <h2 style="color: #f59e0b; margin-bottom: 16px;">${subjectPrefix.replace('🤝 ', '')}</h2>
         <div style="background: #f9fafb; padding: 20px; border-radius: 12px; margin: 20px 0; border: 1px solid #e5e7eb;">
           <p style="margin: 0 0 8px;"><strong>Name:</strong> ${escapeHtml(name)}</p>
-          <p style="margin: 0 0 8px;"><strong>Phone:</strong> ${escapeHtml(phone)}</p>
+          ${phone ? `<p style="margin: 0 0 8px;"><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ''}
           ${email ? `<p style="margin: 0 0 8px;"><strong>Email:</strong> ${escapeHtml(email)}</p>` : ''}
           <p style="margin: 0 0 8px;"><strong>Category:</strong> ${escapeHtml(niceService)}</p>
           <p style="margin: 0 0 8px;"><strong>Source:</strong> ${escapeHtml(niceSource)}</p>
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
     const emailText = [
       subjectPrefix.replace('🤝 ', ''),
       `Name: ${name}`,
-      `Phone: ${phone}`,
+      ...(phone ? [`Phone: ${phone}`] : []),
       ...(email ? [`Email: ${email}`] : []),
       `Category: ${niceService}`,
       `Source: ${niceSource}`,

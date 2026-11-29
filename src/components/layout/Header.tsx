@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { SHOW_PHONE } from '@/lib/site-config'
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, Phone } from 'lucide-react';
@@ -70,10 +71,12 @@ export function Header() {
 
           {/* Desktop CTA & Contact Number */}
           <div className="hidden md:flex items-center gap-4">
+            {SHOW_PHONE && (
             <div className="flex items-center gap-2 text-slate-700 group cursor-pointer">
               <Phone className="w-4 h-4 text-amber-500 transition-transform duration-300 group-hover:scale-110 group-hover:animate-pulse" />
               <span className="text-sm font-bold transition-transform duration-300 group-hover:scale-105">9311322323</span>
             </div>
+            )}
             <Button
               variant="ghost"
               size="sm"
@@ -159,6 +162,7 @@ export function Header() {
                   </nav>
 
                   {/* Mobile Contact Number Display */}
+                  {SHOW_PHONE && (<>
                   <div className="px-4 py-3 bg-gray-50/50 rounded-xl mx-4 mb-4 group cursor-pointer hover:bg-gray-100/50 transition-colors duration-300">
                     <div className="flex items-center gap-2 text-slate-700">
                       <Phone className="w-4 h-4 text-amber-500 transition-transform duration-300 group-hover:scale-110" />
@@ -179,6 +183,7 @@ export function Header() {
                       </a>
                     </Button>
                   </div>
+                  </>)}
                 </div>
               </SheetContent>
             </Sheet>

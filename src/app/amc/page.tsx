@@ -1,4 +1,5 @@
 import React from 'react'
+import { SHOW_PHONE } from '@/lib/site-config'
 import Image from 'next/image'
 import { Phone, ShieldCheck, CheckCircle2, Clock } from 'lucide-react'
 
@@ -10,6 +11,9 @@ const PLANS = [
 ]
 
 const CONTACT_NUMBER = '+91 9311322323'
+const CONTACT_EMAIL = 'fixifyservices007@gmail.com'
+const CONTACT_HREF = SHOW_PHONE ? `tel:${CONTACT_NUMBER.replace(/\s|\+/g, '')}` : `mailto:${CONTACT_EMAIL}`
+const CONTACT_TEXT = SHOW_PHONE ? CONTACT_NUMBER : CONTACT_EMAIL
 
 export default function AmcPage() {
   return (
@@ -42,11 +46,11 @@ export default function AmcPage() {
 
           {/* quick call strip */}
           <a
-            href={`tel:${CONTACT_NUMBER.replace(/\s|\+/g, '')}`}
+            href={CONTACT_HREF}
             className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-black font-semibold shadow-sm ring-1 ring-amber-300"
           >
             <Phone className="w-4 h-4" />
-            Call Now: {CONTACT_NUMBER}
+            {SHOW_PHONE ? 'Call Now' : 'Email Us'}: {CONTACT_TEXT}
           </a>
         </div>
 
@@ -94,10 +98,10 @@ export default function AmcPage() {
                   <div className="text-xs text-slate-500">Inclusive of taxes</div>
 
                   <a
-                    href={`tel:${CONTACT_NUMBER.replace(/\s|\+/g, '')}`}
+                    href={CONTACT_HREF}
                     className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-white text-slate-900 px-4 py-3 font-semibold ring-1 ring-slate-200 shadow-sm hover:bg-slate-50"
                   >
-                    Call to Buy
+                    {SHOW_PHONE ? 'Call to Buy' : 'Email to Buy'}
                   </a>
                 </div>
               </div>
@@ -135,7 +139,7 @@ export default function AmcPage() {
             <h3 className="text-xl font-bold text-slate-900">How it works</h3>
             <ol className="mt-4 space-y-3 text-slate-700 list-decimal list-inside">
               <li>Choose a plan based on number of devices.</li>
-              <li>Tap <span className="font-semibold">Call to Buy</span> — our team confirms details.</li>
+              <li>Tap <span className="font-semibold">{SHOW_PHONE ? 'Call to Buy' : 'Email to Buy'}</span> — our team confirms details.</li>
               <li>First preventive visit scheduled at your convenience.</li>
             </ol>
 
@@ -143,7 +147,7 @@ export default function AmcPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <Clock className="w-4 h-4" />
                 <p className="text-sm">
-                  For urgent help, call <a className="font-semibold underline" href={`tel:${CONTACT_NUMBER.replace(/\s|\+/g, '')}`}>{CONTACT_NUMBER}</a>
+                  For urgent help, {SHOW_PHONE ? 'call' : 'email'} <a className="font-semibold underline" href={CONTACT_HREF}>{CONTACT_TEXT}</a>
                 </p>
               </div>
             </div>
@@ -153,11 +157,11 @@ export default function AmcPage() {
         {/* CTA */}
         <div className="mt-16 text-center">
           <a
-            href={`tel:${CONTACT_NUMBER.replace(/\s|\+/g, '')}`}
+            href={CONTACT_HREF}
             className="inline-flex items-center gap-2 rounded-full px-6 py-3 bg-amber-500 hover:bg-amber-600 text-black font-semibold shadow-sm ring-1 ring-amber-300"
           >
             <Phone className="w-4 h-4" />
-            Have questions? Call {CONTACT_NUMBER}
+            Have questions? {SHOW_PHONE ? 'Call' : 'Email'} {CONTACT_TEXT}
           </a>
         </div>
       </section>

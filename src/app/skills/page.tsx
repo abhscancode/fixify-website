@@ -1,4 +1,5 @@
 import React from 'react'
+import { SHOW_PHONE } from '@/lib/site-config'
 import Image from 'next/image'
 import {
   GraduationCap,
@@ -129,6 +130,7 @@ export default function SkillsPage() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              {SHOW_PHONE && (
               <a
                 href={`tel:${CONTACT_NUMBER.replace(/\s|\+/g, '')}`}
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 bg-amber-500 hover:bg-amber-600 text-black font-semibold shadow-lg ring-1 ring-amber-300 transition-all duration-300 hover:scale-105"
@@ -136,6 +138,7 @@ export default function SkillsPage() {
                 <Phone className="w-4 h-4" />
                 Call {CONTACT_NUMBER}
               </a>
+              )}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 bg-white hover:bg-slate-50 text-slate-900 font-semibold shadow-lg ring-1 ring-slate-200 transition-all duration-300 hover:scale-105"
@@ -363,6 +366,7 @@ export default function SkillsPage() {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              {SHOW_PHONE && (
               <a
                 href={`tel:${CONTACT_NUMBER.replace(/\s|\+/g, '')}`}
                 className="inline-flex items-center gap-2 rounded-full px-8 py-4 bg-black text-white font-bold shadow-lg hover:bg-gray-900 transition-all duration-300 hover:scale-105"
@@ -370,6 +374,7 @@ export default function SkillsPage() {
                 <Phone className="w-5 h-5" />
                 Call Now: {CONTACT_NUMBER}
               </a>
+              )}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 rounded-full px-8 py-4 bg-white text-slate-900 font-bold shadow-lg hover:bg-slate-50 transition-all duration-300 hover:scale-105"

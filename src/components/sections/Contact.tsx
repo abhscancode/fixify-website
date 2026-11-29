@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { SHOW_PHONE } from '@/lib/site-config'
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -34,7 +35,7 @@ export function Contact() {
       setIsSubmitting(false);
       return;
     }
-    if (!validateINPhone(formData.phone)) {
+    if (SHOW_PHONE && !validateINPhone(formData.phone)) {
       setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' });
       setIsSubmitting(false);
       return;
@@ -51,8 +52,8 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           name: formData.name.trim(),
-          phone: formData.phone.trim(),
-          email: formData.email.trim() || undefined, // optional
+          phone: SHOW_PHONE ? formData.phone.trim() : undefined,
+          email: formData.email.trim() || undefined,
           serviceType: formData.service || 'Contact Form Enquiry',
           address: formData.location.trim(),
           message: formData.message?.trim() || undefined,
@@ -79,13 +80,13 @@ export function Contact() {
   };
 
   const contactInfo = [
-    {
+    ...(SHOW_PHONE ? [{
       icon: Phone,
       title: '24/7 Helpline',
       content: '9311322323',
       href: 'tel:9311322323',
       description: 'Immediate response',
-    },
+    }] : []),
     {
       icon: Mail,
       title: 'Email Support',
@@ -257,11 +258,13 @@ export function Contact() {
                     <CheckCircle className="w-16 h-16 text-amber-600 mx-auto mb-4" />
                     <h4 className="text-xl font-semibold text-slate-900 mb-2">Request Submitted!</h4>
                     <p className="text-slate-700">Thanks! We’ll reply in ~15 min.</p>
+                    {SHOW_PHONE && (
                     <div className="mt-6 p-4 rounded-lg ring-1 ring-amber-200 bg-gradient-to-br from-amber-50 via-amber-50 to-amber-100">
                       <p className="text-amber-800 font-medium">
                         Emergency? Call <a href="tel:9311322323" className="font-semibold hover:underline">9311322323</a>
                       </p>
                     </div>
+                    )}
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -294,6 +297,7 @@ export function Contact() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                      {SHOW_PHONE && (
                       <div className="space-y-2">
                         <Label htmlFor="phone" className="text-slate-800 font-medium">Phone Number *</Label>
                         <Input
@@ -307,6 +311,7 @@ export function Contact() {
                           required
                         />
                       </div>
+                      )}
                       <div className="space-y-2">
                         <Label htmlFor="service" className="text-slate-800 font-medium">Service Required</Label>
                         <select
@@ -385,6 +390,7 @@ export function Contact() {
                   </form>
                 )}
 
+                {SHOW_PHONE && (
                 <div className="mt-6 p-4 rounded-lg ring-1 ring-amber-200 bg-gradient-to-br from-amber-50 via-amber-50 to-amber-100">
                   <p className="text-sm text-amber-800 text-center">
                     <strong>Emergency?</strong> Call{' '}
@@ -393,6 +399,7 @@ export function Contact() {
                     </a>
                   </p>
                 </div>
+                )}
               </CardContent>
             </Card>
           </div>

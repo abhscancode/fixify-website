@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { SHOW_PHONE } from '@/lib/site-config'
 import { ArrowRight, MapPin, Wrench, Building2, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useMemo, useState } from 'react'
@@ -85,6 +86,7 @@ export function Hero({
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
   const [serviceType, setServiceType] = useState<string>('') // one of CATEGORIES values
   const [address, setAddress] = useState('')
   const [message, setMessage] = useState('')
@@ -101,7 +103,8 @@ export function Hero({
     setStatus(null)
 
     if (!name.trim()) return setStatus({ ok: false, text: 'Please enter your name.' })
-    if (!validateINPhone(phone)) return setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' })
+    if (SHOW_PHONE && !validateINPhone(phone)) return setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' })
+    if (!SHOW_PHONE && !/^\S+@\S+\.\S+$/.test(email.trim())) return setStatus({ ok: false, text: 'Please enter a valid email address.' })
     if (!serviceType) return setStatus({ ok: false, text: 'Please select a service category.' })
     if (!address.trim()) return setStatus({ ok: false, text: 'Please provide your address or location.' })
 
@@ -109,7 +112,8 @@ export function Hero({
     try {
       const requestBody = {
         name: name.trim(),
-        phone: phone.trim(),
+        phone: SHOW_PHONE ? phone.trim() : undefined,
+        email: SHOW_PHONE ? undefined : email.trim(),
         serviceType,
         address: address.trim(),
         message: message?.trim() || undefined,
@@ -126,7 +130,7 @@ export function Hero({
       if (!res.ok) throw new Error(data?.error || `Server error: ${res.status}`)
 
       setStatus({ ok: true, text: 'Thank you! Your request has been submitted successfully. We will contact you soon.' })
-      setName(''); setPhone(''); setServiceType(''); setAddress(''); setMessage('')
+      setName(''); setPhone(''); setEmail(''); setServiceType(''); setAddress(''); setMessage('')
       setTimeout(() => { setOpen(false); setStatus(null) }, 3000)
     } catch (err) {
       setStatus({ ok: false, text: err instanceof Error ? err.message : 'Submission failed. Please try again.' })
@@ -333,6 +337,7 @@ export function Hero({
                 />
               </div>
 
+              {SHOW_PHONE ? (
               <div className="grid gap-2">
                 <Label htmlFor="phone">Contact Number (India) *</Label>
                 <Input
@@ -348,6 +353,20 @@ export function Hero({
                   Format: +91 XXXXX XXXXX or 10-digit mobile starting 6–9
                 </p>
               </div>
+              ) : (
+              <div className="grid gap-2">
+                <Label htmlFor="email">Email Address *</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="border-slate-300 focus:border-amber-500 focus:ring-amber-500"
+                />
+              </div>
+              )}
 
               <div className="grid gap-2">
                 <Label>Service Category *</Label>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { SHOW_PHONE } from '@/lib/site-config'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
@@ -18,6 +19,7 @@ const CATEGORIES = [
 export default function AmcPartnerPage() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
   const [category, setCategory] = useState<string>('')
   const [address, setAddress] = useState('')
   const [message, setMessage] = useState('')
@@ -30,7 +32,8 @@ export default function AmcPartnerPage() {
     e.preventDefault()
     setStatus(null)
     if (!name.trim()) return setStatus({ ok: false, text: 'Please enter your name.' })
-    if (!validateINPhone(phone)) return setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' })
+    if (SHOW_PHONE && !validateINPhone(phone)) return setStatus({ ok: false, text: 'Please enter a valid Indian contact number.' })
+    if (!SHOW_PHONE && !/^\S+@\S+\.\S+$/.test(email.trim())) return setStatus({ ok: false, text: 'Please enter a valid email address.' })
     if (!category) return setStatus({ ok: false, text: 'Please select a partner category.' })
     if (!address.trim()) return setStatus({ ok: false, text: 'Please provide your address or location.' })
 
@@ -41,7 +44,8 @@ export default function AmcPartnerPage() {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
-          phone: phone.trim(),
+          phone: SHOW_PHONE ? phone.trim() : undefined,
+          email: SHOW_PHONE ? undefined : email.trim(),
           serviceType: category, // same field as Hero
           address: address.trim(),
           message: message?.trim() || undefined,
@@ -52,7 +56,7 @@ export default function AmcPartnerPage() {
       if (!res.ok) throw new Error(data?.error || `Server error: ${res.status}`)
 
       setStatus({ ok: true, text: 'Thanks for your interest! Our team will contact you to onboard as a partner.' })
-      setName(''); setPhone(''); setCategory(''); setAddress(''); setMessage('')
+      setName(''); setPhone(''); setEmail(''); setCategory(''); setAddress(''); setMessage('')
     } catch (err) {
       setStatus({ ok: false, text: err instanceof Error ? err.message : 'Submission failed. Please try again.' })
     } finally { setSubmitting(false) }
@@ -76,10 +80,17 @@ export default function AmcPartnerPage() {
               <Label htmlFor="name">Full Name *</Label>
               <Input id="name" placeholder="Enter your full name" value={name} onChange={(e) => setName(e.target.value)} required className="border-slate-300 focus:border-amber-500 focus:ring-amber-500" />
             </div>
+            {SHOW_PHONE ? (
             <div className="grid gap-2">
               <Label htmlFor="phone">Contact Number (India) *</Label>
               <Input id="phone" inputMode="tel" placeholder="+91 98765 43210" value={phone} onChange={(e) => setPhone(e.target.value)} required className="border-slate-300 focus:border-amber-500 focus:ring-amber-500" />
             </div>
+            ) : (
+            <div className="grid gap-2">
+              <Label htmlFor="email">Email Address *</Label>
+              <Input id="email" type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="border-slate-300 focus:border-amber-500 focus:ring-amber-500" />
+            </div>
+            )}
           </div>
 
           <div className="grid gap-2">

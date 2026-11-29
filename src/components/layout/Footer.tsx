@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SHOW_PHONE } from '@/lib/site-config'
 import { Wrench, Linkedin, Instagram, Mail, Phone, MapPin, Heart, Award, Shield, Clock, Github } from 'lucide-react';
 
 export function Footer() {
@@ -84,12 +85,14 @@ export function Footer() {
 
             {/* Contact Info */}
             <div className="space-y-3 mb-6">
+              {SHOW_PHONE && (
               <div className="flex items-center gap-3 text-slate-800">
                 <Phone className="h-4 w-4 text-amber-600" />
                 <a href="tel:+919311322323" className="hover:text-amber-700 transition-colors">
                   9311322323
                 </a>
               </div>
+              )}
               <div className="flex items-center gap-3 text-slate-800">
                 <Mail className="h-4 w-4 text-amber-600" />
                 <a href="mailto:fixifyservices007@gmail.com" className="hover:text-amber-700 transition-colors">
